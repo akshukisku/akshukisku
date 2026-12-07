@@ -7,3 +7,7 @@ embedded as base64 inside the SVGs, from the @fontsource npm packages:
 All pixel art (computer, icons, planet, shiba, project thumbnails) is original and drawn in code
 by tools/build_retro.py. Regenerate the panels with:
   FONTDIR=<folder with unpacked @fontsource/press-start-2p, silkscreen, vt323> python3 tools/build_retro.py assets
+
+Glass variant (assets/glass-*.svg, README-glass.md) uses Poppins (c) The Poppins Project Authors, SIL OFL 1.1.
+Regenerate with:
+  FONTDIR=<folder with unpacked @fontsource/poppins> python3 tools/build_glass.py assets
