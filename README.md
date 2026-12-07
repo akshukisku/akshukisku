@@ -2,6 +2,8 @@
 
 <img src="./assets/hero.svg?v=3" alt="AKSHAY </DEV>: Full Stack Developer based in Kolkata, India. Build. Ship. Learn. Repeat. A retro beige computer shows a folder named akshay.exe." width="100%">
 
+<img src="./assets/lookbook.svg?v=1" alt="Akshay Kisku, Look 01: smiling in glasses and a black hooded jacket, with the AKSHAY KISKU wordmark and a yellow spec strip: full stack developer, Kolkata." width="100%">
+
 <img src="./assets/hello.svg?v=3" alt="Hello! I build scalable, performant, impactful web experiences. Next.js ready, React friendly, AI + ML curious, always learning." width="100%">
 
 <img src="./assets/services.svg?v=3" alt="What I build: full-stack web apps (React.js, Next.js, Node.js, Express, Django), frontend experiences (Tailwind CSS, Shadcn UI, Zustand, TanStack Query), APIs and data (REST, MongoDB, Supabase, Appwrite), AI and computer vision (TensorFlow, Keras, OpenCV, Python)." width="100%">
