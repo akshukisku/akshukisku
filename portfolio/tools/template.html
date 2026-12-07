@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akshay Kisku — Full Stack Developer</title>
+<meta name="claude:search" content="A personal portfolio website for a full stack developer, styled as a techwear fashion lookbook and a magazine cover. Visitors scroll through a giant name hero with a photo inside the letters, an about panel in acid yellow, a capabilities and tech stack specimen grid, and pinned horizontal project cards, all animated with GSAP. Black, acid yellow and paper white with a custom geometric techno wordmark.">
+<meta name="description" content="Akshay Kisku — full stack developer from Kolkata, India. React, Next.js, Node.js, Django, AI / ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800;900&family=Doto:wght@600;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap&text={{JP_TEXT}}">
+<style>
+/* VOICE  techwear drop catalogue: terse, technical, confident.
+   IDEA   a fashion-label release sheet + a magazine cover: the developer is the drop.
+   PICTURE the full name as a cover masthead with the photo living inside the letters.
+   COLOUR+TYPE black / acid yellow / paper; Anton cover type, Archivo grotesk, JetBrains Mono specs, Doto dot-matrix, custom techno wordmark.
+   LAYOUT cover (paper) -> release panel (yellow) -> lookbook photo -> specimen grids -> pinned projects -> contact. */
+:root{color-scheme:dark;--k:#0b0b0b;--k2:#131313;--k3:#1c1c1c;--ln:#2b2b2b;--y:#efe31b;--y2:#d9cd00;--p:#ebe9e2;--p2:#d8d5cb;--m:#8d8b84;--w:#f6f5f0;
+--disp:'Anton',Impact,'Arial Narrow',sans-serif;--g:'Archivo',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--dot:'Doto','JetBrains Mono',monospace;--jp:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+--cut:28px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.55 var(--g);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}::selection{background:var(--y);color:var(--k)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.jp{font-family:var(--jp)}
+.wm path{fill:currentColor}
+.bar{display:block;height:34px;width:150px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 11px,transparent 11px 13px,currentColor 13px 14px,transparent 14px 17px)}
+.plus{position:absolute;width:14px;height:14px;pointer-events:none}.plus::before,.plus::after{content:"";position:absolute;background:currentColor}.plus::before{left:6px;top:0;width:2px;height:14px}.plus::after{top:6px;left:0;height:2px;width:14px}
+.band{padding:clamp(28px,5vw,72px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SET (from the lookup pack) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cross" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 14v36M14 32h36" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="i-in" viewBox="0 0 64 64"><g fill="currentColor"><path d="M6 6h20v8H18l12 12-4 4L14 18v8H6z"/><path d="M58 6v20h-8v-8L38 30l-4-4 12-12h-8V6z"/><path d="M6 58V38h8v8l12-12 4 4-12 12h8v8z"/><path d="M58 58H38v-8h8L34 38l4-4 12 12v-8h8z"/></g></symbol>
+<symbol id="i-orbit" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.5"><ellipse cx="32" cy="32" rx="28" ry="11"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="currentColor"/></symbol>
+<symbol id="i-globe" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="12" ry="27"/><path d="M5 32h54M9 18h46M9 46h46M32 5v54"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 2c3 18 12 27 30 30-18 3-27 12-30 30-3-18-12-27-30-30C20 29 29 20 32 2z" fill="currentColor"/></symbol>
+<symbol id="i-target" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M4 18V4h14M46 4h14v14M60 46v14H46M18 60H4V46"/><circle cx="32" cy="32" r="10"/></g><circle cx="32" cy="32" r="3" fill="currentColor"/></symbol>
+<symbol id="i-flower" viewBox="0 0 64 64"><g fill="currentColor"><circle cx="32" cy="12" r="9"/><circle cx="32" cy="52" r="9"/><circle cx="12" cy="32" r="9"/><circle cx="52" cy="32" r="9"/><circle cx="32" cy="32" r="6"/></g></symbol>
+<symbol id="i-disc" viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="29" ry="16" fill="none" stroke="currentColor" stroke-width="3.5"/><g fill="currentColor"><rect x="8" y="22" width="48" height="3"/><rect x="5" y="28" width="54" height="3"/><rect x="5" y="34" width="54" height="3"/><rect x="8" y="40" width="48" height="3"/></g><path d="M14 50L50 14" stroke="currentColor" stroke-width="3.5"/></symbol>
+</defs></svg>
+
+<!-- ============ PRELOADER ============ -->
+<style>
+#ld{position:fixed;inset:0;z-index:100;background:var(--k);display:grid;place-items:center;color:var(--w)}
+#ld .in{width:min(560px,84vw)}
+#ld .wm{width:100%;height:auto;display:block;color:var(--w)}
+#ld .row{display:flex;justify-content:space-between;margin-top:18px;color:var(--m)}
+#ld .num{font-family:var(--dot);font-weight:800;font-size:64px;line-height:1;color:var(--y)}
+#ld .tr{height:3px;background:var(--ln);margin-top:10px}#ld .tr i{display:block;height:100%;width:0;background:var(--y)}
+.nojs #ld,.rm #ld{display:none}
+</style>
+<div id="ld" aria-hidden="true"><div class="in">
+  {{WM_FULL}}
+  <div class="row mono"><span>AK/STUDIO — PORTFOLIO_2026</span><span class="jp">読み込み中</span></div>
+  <div class="row"><span class="num" id="ldn">000</span><span class="mono" style="align-self:end">LOADING ASSETS</span></div>
+  <div class="tr"><i id="ldb"></i></div>
+</div></div>
+
+<!-- ============ CURSOR + NAV ============ -->
+<style>
+#cur{position:fixed;left:0;top:0;opacity:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:90;pointer-events:none;color:var(--y);mix-blend-mode:difference;display:none}
+@media (pointer:fine){#cur{display:block}}
+#cur svg{width:100%;height:100%}
+nav.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:22px;padding:12px max(3vw,16px);background:var(--k);border-bottom:1px solid var(--ln)}
+nav.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+nav.top .logo svg{height:16px;width:auto;color:var(--w)}
+nav.top .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;color:var(--p2);padding:10px 0}
+nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--y)}
+nav.top .st{display:flex;align-items:center;gap:8px;background:var(--y);color:var(--k);padding:7px 10px;font-weight:700}
+nav.top .st i{width:7px;height:7px;background:var(--k);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+nav.top .clk{color:var(--m)}
+@media(max-width:760px){nav.top .links,nav.top .clk{display:none}}
+</style>
+<div id="cur" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#i-target"/></svg></div>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Akshay Kisku, back to top">{{WM_FULL}}</a>
+  <div class="links mono"><a href="#about" data-scr>About</a><a href="#capabilities" data-scr>Capabilities</a><a href="#stack" data-scr>Stack</a><a href="#work" data-scr>Work</a><a href="#contact" data-scr>Contact</a></div>
+  <span class="clk mono" id="clk">KOL --:--:--</span>
+  <span class="st mono"><i></i>Available</span>
+</nav>
+
+<!-- ============ HERO: MAGAZINE COVER ============ -->
+<style>
+#top{position:relative;background:var(--p);color:var(--k);padding:80px max(3vw,16px) 22px;min-height:100svh;overflow:hidden}
+#top .grain{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:3px 3px}
+.cv{position:relative;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,min(58vw,calc((100svh - 250px) * 1.08))) minmax(150px,1fr);grid-template-rows:auto 1fr auto;gap:0 clamp(16px,2.4vw,40px);max-width:1500px;margin:0 auto}
+.cv-h{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;margin-bottom:14px}
+.cv-h b{font:900 15px/1.1 var(--g);letter-spacing:.02em}
+.cv-h small{display:block;font:500 11px/1.5 var(--g);letter-spacing:.06em;text-transform:uppercase}
+.iss{text-align:center}.iss .n{font:400 clamp(40px,5vw,64px)/.9 var(--disp)}
+.cv-h .r{text-align:right}.cv-h .r b{font-size:clamp(20px,2.2vw,30px);font-weight:900;letter-spacing:.01em}
+.cv-h .r svg{width:18px;height:18px;margin-top:6px}
+.side{display:flex;flex-direction:column;justify-content:space-between;padding:8px 0}
+.vt{writing-mode:vertical-rl;font:700 clamp(18px,1.7vw,24px)/1.4 var(--jp);letter-spacing:.1em;display:flex;flex-direction:column;gap:6px;align-items:flex-start;align-self:flex-end}
+.vt small{font:500 11px/1 var(--g);letter-spacing:.16em;text-transform:uppercase}
+.feat b{display:block;font:900 15px var(--g);margin:6px 0 2px}.feat p{font-size:13px;line-height:1.45;margin:8px 0 0;max-width:24ch}
+.feat .lim{display:flex;gap:8px;align-items:center;margin-top:22px;font:700 12px/1.3 var(--g)}
+.side.r{text-align:right;align-items:flex-end}
+.tag{font:700 clamp(18px,1.6vw,22px)/1.4 var(--jp)}.tag small{display:block;font:600 10px var(--g);letter-spacing:.14em}
+.q{font:700 clamp(14px,1.2vw,16px)/1.35 var(--g);text-transform:uppercase;max-width:15ch;position:relative;padding:22px 0}
+.q::before,.q::after{font:900 34px/1 var(--g);position:absolute}.q::before{content:"\201C";left:0;top:-6px}.q::after{content:"\201D";right:0;bottom:-22px}
+.name{position:relative;width:100%;aspect-ratio:1000/924;align-self:start}
+.name svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cv-f{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:18px;gap:16px}
+.cv-f .c{text-align:center;font:500 11px/2 var(--g);letter-spacing:.32em;text-transform:uppercase}
+.cv-f .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cv-f .r .bar{color:var(--k);width:160px;height:40px}
+.scrollcue{display:flex;align-items:center;gap:8px}
+.scrollcue i{width:1px;height:28px;background:var(--k);transform-origin:top;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){
+ .cv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto}
+ .name{grid-column:1/-1;grid-row:2;width:min(100%,560px);justify-self:center}
+ .side.l{grid-row:3}.side.r{grid-row:3}
+ .vt{display:none}.cv-h{grid-template-columns:1fr auto}.cv-h .iss{display:none}
+ .cv-f{grid-template-columns:1fr}.cv-f .c{display:none}.cv-f .r{align-items:flex-start}
+}
+</style>
+<header id="top">
+  <div class="grain"></div>
+  <div class="cv">
+    <div class="cv-h hr">
+      <div><b>FULL STACK QUARTERLY</b><small>For the ones who build</small><small class="jp" style="letter-spacing:.1em">フルスタック・マガジン</small></div>
+      <div class="iss"><small>Issue</small><div class="n">01</div><small>Winter 2026</small></div>
+      <div class="r"><b>AKSHUKISKU</b><small class="jp" style="font-size:15px;font-weight:700">開発者</small><small>Kolkata — India</small><svg viewBox="0 0 64 64"><use href="#i-globe"/></svg></div>
+    </div>
+
+    <div class="side l">
+      <div class="vt hr"><span class="jp">コードで、未来を形にする。</span><small>— Shaping the future with code</small></div>
+      <div class="feat hr">
+        <svg width="22" height="22" viewBox="0 0 64 64"><use href="#i-star"/></svg>
+        <small class="mono" style="display:block;margin-top:10px">Cover feature</small>
+        <b>THE FULL STACK ONE</b><span class="jp" style="font-size:13px">特集：フルスタックの男</span>
+        <p>An in-depth look at Akshay Kisku: React and Next.js on the front, Node.js and Django behind, AI / ML on the horizon.</p>
+        <div class="lim"><svg width="26" height="14" viewBox="0 0 52 28"><path d="M14 4a10 10 0 1 0 0 20c8 0 16-20 24-20a10 10 0 1 1 0 20C30 24 22 4 14 4z" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>ALWAYS<br>LEARNING</span></div>
+      </div>
+    </div>
+
+    <div class="name" aria-label="Akshay Kisku" role="img">
+      <svg viewBox="0 -4 1000 924" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <clipPath id="nameclip">
+            <text x="0" y="447" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="520">AKSHAY</text>
+            <text x="0" y="916" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="520">KISKU</text>
+          </clipPath>
+          <clipPath id="reveal"><rect id="rv1" x="-10" y="-10" width="1020" height="462"/><rect id="rv2" x="-10" y="458" width="1020" height="470"/></clipPath>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0e0e0e"/></linearGradient>
+          <filter id="tone"><feColorMatrix type="saturate" values=".85"/></filter>
+        </defs>
+        <g clip-path="url(#reveal)">
+          <g clip-path="url(#nameclip)">
+            <rect x="-10" y="-10" width="1020" height="940" fill="url(#shade)"/>
+            <g id="nmimg"><image href="akshay.webp" x="130" y="-24" width="740" height="987" preserveAspectRatio="xMidYMin slice" filter="url(#tone)"/></g>
+            <rect id="nmscan" x="0" y="-40" width="1000" height="26" fill="#efe31b" opacity="0"/>
+          </g>
+          <text x="0" y="447" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="520" fill="none" stroke="#0b0b0b" stroke-opacity=".18" stroke-width="2">AKSHAY</text>
+          <text x="0" y="916" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="520" fill="none" stroke="#0b0b0b" stroke-opacity=".18" stroke-width="2">KISKU</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="side r">
+      <div class="tag hr"><span class="jp">フルスタック</span><small>Full stack developer</small><span class="jp" style="display:block;margin-top:8px">コルカタ</span><small>Kolkata, India</small><span style="display:block;width:46px;height:1px;background:currentColor;margin:10px 0 0 auto"></span></div>
+      <div class="q hr">Build. Ship. Learn. Repeat — scalable, performant and impactful.</div>
+      <div class="hr mono" style="color:#55534d">Est. Kolkata<br>React · Next · Node<br>Django · AI / ML</div>
+    </div>
+
+    <div class="cv-f">
+      <div class="scrollcue mono hr"><i></i>Scroll to open the issue</div>
+      <div class="c hr">Scalable. Performant. Impactful.<br>React · Next.js · Node.js · Django · AI</div>
+      <div class="r hr"><span class="bar"></span><span class="mono">2026 / AK Quarterly — Made in Kolkata</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ RELEASE PANEL (about) ============ -->
+<style>
+#about{background:var(--k);position:relative}
+.rel{position:relative;background:var(--y);color:var(--k);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(22px,3vw,40px);
+ clip-path:polygon(0 var(--cut),var(--cut) 0,calc(62% - 30px) 0,62% 30px,calc(100% - var(--cut)) 30px,100% calc(30px + var(--cut)),100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+.rel .plus{color:var(--k)}
+.rl{display:flex;flex-direction:column;gap:16px;border-right:2px solid var(--k);padding-right:clamp(16px,2vw,28px)}
+.rl .mark{display:flex;gap:14px;align-items:flex-start}
+.rl .mark svg.wm{height:70px;width:auto;color:var(--k)}
+.rl .vj{writing-mode:vertical-rl;font:900 28px/1 var(--jp);letter-spacing:.06em}
+.mx{display:grid;grid-template-columns:repeat(13,1fr);width:120px;aspect-ratio:1;gap:1px}.mx i{background:var(--k)}.mx i.o{background:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:2px solid var(--k);padding:3px 7px;font:700 11px var(--mono)}
+.chips span.f{background:var(--k);color:var(--y)}
+.rr .yr{font:800 clamp(28px,3vw,44px)/1 var(--g)}
+.rr h2{font:900 clamp(44px,7.2vw,112px)/.88 var(--g);letter-spacing:-.035em;margin:12px 0 22px;text-transform:uppercase}
+.rr h2 .cur{display:inline-block;width:.5em;height:.09em;background:var(--k);vertical-align:baseline;animation:bl 1s steps(1) infinite}
+.rr p{font:500 clamp(16px,1.3vw,18px)/1.55 var(--g);max-width:60ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--k);margin-top:28px}
+.stats div{padding:14px 12px 4px 0;border-right:2px solid var(--k)}.stats div:last-child{border:0}
+.stats b{display:block;font:400 clamp(40px,5vw,72px)/1 var(--disp)}
+.strip{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;border-top:2px solid var(--k);padding-top:14px}
+.strip .bar{color:var(--k);height:28px;width:130px}
+@media(max-width:820px){.rel{grid-template-columns:1fr}.rl{border-right:0;border-bottom:2px solid var(--k);padding:0 0 18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}}
+</style>
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="rel">
+      <span class="plus" style="left:43%;top:18px"></span><span class="plus" style="right:30px;top:62px"></span><span class="plus" style="left:43%;bottom:16px"></span>
+      <div class="rl">
+        <div class="mark">{{WM_AK}}<span class="vj">開発者</span></div>
+        <div class="mono" style="font-size:10px;line-height:1.5">AK-0213F / FULL STACK<br>Kolkata, India — 22.57°N 88.36°E</div>
+        <div class="mx" id="mx" aria-hidden="true"></div>
+        <div class="chips"><span class="f">AK26</span><span>REACT</span><span>NEXT</span><span>NODE</span><span>DJANGO</span><span>AI/ML</span></div>
+        <div class="mono" style="font-size:10px;line-height:1.5">© 2026 Akshay Kisku<br>All rights reserved.<br><span class="jp">フルスタック・デベロッパー</span></div>
+      </div>
+      <div class="rr">
+        <div class="yr">©2026</div>
+        <h2 id="relh">Full stack<br>developer<span class="cur"></span></h2>
+        <p>I'm <b>Akshay Kisku</b>, a full stack developer from Kolkata, India. I build scalable, performant and impactful web experiences — from React and Next.js interfaces to Node.js, Express and Django back ends — and I'm going deeper into AI, machine learning and computer vision. Independent developer and student, always learning, open to collaborations.</p>
+        <div class="stats">
+          <div><b data-count="27">0</b><span class="mono">Tools in the stack</span></div>
+          <div><b data-count="7">0</b><span class="mono">Layers deep</span></div>
+          <div><b data-count="3">0</b><span class="mono">Featured projects</span></div>
+          <div><b>∞</b><span class="mono">Always learning</span></div>
+        </div>
+      </div>
+      <div class="strip mono"><span class="bar"></span><span>Designed by AK/Studio</span><span>Assembled in Kolkata</span><span>Part no. AK-0213F / D / 26</span><span style="margin-left:auto">● github.com/akshukisku</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK PHOTO ============ -->
+<style>
+#profile{background:var(--k);padding-top:0}
+.look{position:relative;border:1px solid var(--ln);background:var(--k2)}
+.look .top,.look .bot{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:10px 16px;color:var(--p2)}
+.look .bot{background:var(--y);color:var(--k);padding:14px 16px}
+.look .bot b{font:900 13px var(--g)}
+.look .bot .bar{color:var(--k);height:30px;width:120px}
+.look .ready{background:var(--k);color:var(--y);padding:4px 10px;font-weight:700}
+.shot{position:relative;overflow:hidden;background:linear-gradient(180deg,#dedcd5,#c9c6bd);height:clamp(420px,64vw,760px);color:var(--k)}
+.shot img{position:absolute;left:50%;bottom:-2%;height:112%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.shot .ov{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) skewX(-10deg);width:min(86%,980px);color:var(--w);mix-blend-mode:difference;pointer-events:none}
+.shot .ov svg{width:100%;height:auto;display:block}
+.shot .plus{color:#fff}
+.shot .lbl{position:absolute;color:var(--k);font:700 11px var(--mono);text-transform:uppercase;line-height:1.5}
+.dt{font:800 clamp(40px,6vw,88px)/1 var(--dot);color:var(--w);letter-spacing:.02em;margin:0;text-transform:uppercase}
+.dt .u{display:inline-block;width:.6em;border-bottom:.12em dotted currentColor}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 26px;flex-wrap:wrap}
+.dhead p{color:var(--m);max-width:44ch;margin:0}
+</style>
+<section id="profile" class="band">
+  <div class="wrap">
+    <div class="look">
+      <div class="top mono"><span>[W] AK/STUDIO</span><span>Shot no. AK-0001 / D / 26</span><span style="margin-left:auto">Designed by Akshay Kisku</span><span>[World wide] connection</span></div>
+      <div class="shot" id="shot">
+        <img src="akshay.webp" alt="Akshay Kisku smiling, wearing glasses and a black hooded jacket" width="960" height="1280" id="shotimg">
+        <div class="ov">{{WM_FULL}}</div>
+        <span class="plus" style="left:24px;top:24px"></span><span class="plus" style="right:24px;top:24px"></span><span class="plus" style="left:24px;bottom:24px"></span><span class="plus" style="right:24px;bottom:24px"></span>
+        <span class="lbl" style="left:54px;top:22px">Look 01<br>Developer_</span>
+        <span class="lbl" style="right:54px;top:22px;text-align:right">Black jacket<br>Glasses on</span>
+      </div>
+      <div class="bot mono"><b>■ AK_0213F</b><span>©2026 AK/Studio</span><span class="bar"></span><span>Full stack · Kolkata</span><span class="jp">ブラック・コード・ランナー</span><span class="ready" style="margin-left:auto">Ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<style>
+.mq{background:var(--y);color:var(--k);overflow:hidden;border-block:2px solid var(--k);padding:14px 0}
+.mq .tr{display:flex;width:max-content}
+.mq span{font:400 clamp(30px,4vw,56px)/1 var(--disp);text-transform:uppercase;display:flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap}
+.mq svg{width:.7em;height:.7em}
+</style>
+<div class="mq" aria-hidden="true"><div class="tr" id="mqt"></div></div>
+
+<!-- ============ CAPABILITIES ============ -->
+<style>
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ln)}
+.cap{position:relative;padding:22px;border-right:1px solid var(--ln);min-height:360px;display:flex;flex-direction:column;gap:12px;background:var(--k);transition:background .3s}
+.cap:last-child{border-right:0}
+.cap:hover{background:var(--k3)}
+.cap .ic{width:72px;height:72px;color:var(--y);margin:8px 0 18px}
+.cap h3{font:900 clamp(22px,2vw,28px)/1.05 var(--g);margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.cap p{color:var(--p2);margin:0;font-size:15px}
+.cap .k{display:flex;justify-content:space-between;color:var(--m);margin-top:auto;border-top:1px solid var(--ln);padding-top:12px}
+@media(max-width:980px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}.cap:nth-child(2){border-right:0}.cap:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+@media(max-width:560px){.caps{grid-template-columns:1fr}.cap{border-right:0;border-bottom:1px solid var(--ln);min-height:0}}
+</style>
+<section id="capabilities" class="band">
+  <div class="wrap">
+    <div class="dhead"><h2 class="dt">Capabilities<span class="u"></span></h2><p>What I build, end to end — four layers of the same product.</p></div>
+    <div class="caps">
+      <article class="cap"><svg class="ic spin" viewBox="0 0 64 64"><use href="#i-cross"/></svg><span class="mono" style="color:var(--m)">[FS] + 01L</span><h3>Full-stack web apps</h3><p>Products end to end with React.js, Next.js, Node.js, Express.js and Django.</p><div class="k mono"><span>React · Next · Node</span><span>→</span></div></article>
+      <article class="cap"><svg class="ic" viewBox="0 0 64 64"><use href="#i-in"/></svg><span class="mono" style="color:var(--m)">[FE] + 02L</span><h3>Frontend experiences</h3><p>Fast, polished interfaces with Tailwind CSS, Shadcn UI, Zustand and TanStack Query.</p><div class="k mono"><span>Tailwind · Shadcn</span><span>→</span></div></article>
+      <article class="cap"><svg class="ic" viewBox="0 0 64 64"><use href="#i-disc"/></svg><span class="mono" style="color:var(--m)">[DB] + 03L</span><h3>APIs + data</h3><p>REST APIs wired to MongoDB, Supabase and Appwrite, with auth and storage.</p><div class="k mono"><span>REST · Mongo · BaaS</span><span>→</span></div></article>
+      <article class="cap"><svg class="ic spin" viewBox="0 0 64 64"><use href="#i-orbit"/></svg><span class="mono" style="color:var(--m)">[AI] + 04L</span><h3>AI + computer vision</h3><p>Machine learning and vision pipelines with TensorFlow, Keras, OpenCV and Python.</p><div class="k mono"><span>TF · Keras · OpenCV</span><span>→</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK: TYPE SPECIMEN GRID ============ -->
+<style>
+#stack{padding-top:0}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-left:1px solid var(--ln);border-top:1px solid var(--ln)}
+.sc{position:relative;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:14px 12px 10px;aspect-ratio:1/0.82;display:flex;flex-direction:column;justify-content:space-between;cursor:default;transition:background .2s,color .2s;outline:none}
+.sc .g{font:400 clamp(42px,4.6vw,64px)/.9 var(--disp);letter-spacing:.01em}
+.sc .l{display:flex;justify-content:space-between;gap:6px;color:var(--m);font-size:10px}.sc .l span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc .l span:last-child{white-space:nowrap;flex:none}
+.sc:hover,.sc:focus-visible{background:var(--y);color:var(--k)}.sc:hover .l,.sc:focus-visible .l{color:var(--k)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--m)}
+.legend b{color:var(--y);font-weight:500}
+</style>
+<section id="stack" class="band">
+  <div class="wrap">
+    <div class="dhead"><h2 class="dt">Stack<span class="u"></span></h2><p>The full set, laid out like a type specimen: 27 tools across 7 layers. Hover a cell.</p></div>
+    <div class="spec" id="spec"></div>
+    <div class="legend mono" id="legend"></div>
+  </div>
+</section>
+
+<!-- ============ WORK: PINNED HORIZONTAL ============ -->
+<style>
+#work{background:var(--k);position:relative;overflow:hidden}@media(min-width:901px){#work{min-height:100svh;display:flex;flex-direction:column;justify-content:center}.wk-h{padding-top:84px}}
+.wk-h{padding:clamp(28px,5vw,72px) max(4vw,16px) 26px}
+.track{display:flex;gap:clamp(16px,2vw,28px);padding:0 max(4vw,16px) clamp(28px,5vw,72px);width:max-content}
+.pj{width:min(82vw,1060px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--ln);background:var(--k2)}
+.pj .art{position:relative;background:#e3e1da;color:var(--k);min-height:440px;overflow:hidden;border-right:1px solid var(--ln)}
+.pj .art svg.big{position:absolute;inset:0;width:100%;height:100%}.pj svg text{font-family:var(--mono)}.pj svg text.an{font-family:var(--disp)}
+.pj .art .plus{color:var(--k)}
+.pj .info{display:flex;flex-direction:column;gap:14px;padding:24px}
+.pj .code{display:flex;justify-content:space-between;color:var(--m)}
+.pj h3{font:900 clamp(30px,3.4vw,52px)/.95 var(--g);margin:6px 0 0;text-transform:uppercase;letter-spacing:-.03em}
+.pj p{color:var(--p2);margin:0}
+.pj dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;border-top:1px solid var(--ln);padding-top:14px}
+.pj dt{color:var(--m)}.pj dd{margin:0;font:500 14px var(--g)}
+.pj .ft{margin-top:auto;display:flex;align-items:center;gap:14px;background:var(--y);color:var(--k);padding:10px 12px}
+.pj .ft .bar{color:var(--k);height:24px;width:90px}
+.pj .ft a{margin-left:auto;font-weight:700;text-decoration:none;border:2px solid var(--k);padding:8px 12px}
+.pj .ft a:hover,.pj .ft a:focus-visible{background:var(--k);color:var(--y)}
+@media(max-width:900px){.track{flex-direction:column;width:auto}.pj{width:auto;grid-template-columns:1fr}.pj .art{min-height:300px;border-right:0;border-bottom:1px solid var(--ln)}}
+</style>
+<section id="work">
+  <div class="wk-h"><div class="wrap dhead" style="margin-bottom:0"><h2 class="dt">Projects<span class="u"></span></h2><p>Three releases from the workshop: a platform, an AI model and an agritech tool.</p></div></div>
+  <div class="track" id="track">
+
+    <article class="pj">
+      <div class="art">
+        <svg class="big" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="440" fill="#0f0f10"/>
+          <g fill="#efe31b" opacity=".9" class="tw"><circle cx="70" cy="60" r="2"/><circle cx="520" cy="90" r="2"/><circle cx="460" cy="360" r="2"/><circle cx="110" cy="330" r="2"/><circle cx="300" cy="40" r="1.5"/><circle cx="560" cy="250" r="1.5"/></g>
+          <g transform="translate(300 220)" color="#f6f5f0"><g class="orb"><ellipse rx="230" ry="70" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="230" cy="0" r="9" fill="#efe31b"/></g>
+          <g class="orb2"><ellipse rx="160" ry="160" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 10" opacity=".55"/><circle cx="0" cy="-160" r="7" fill="currentColor"/><circle cx="0" cy="160" r="7" fill="currentColor"/></g>
+          <circle r="62" fill="#efe31b"/><use href="#i-star" x="-26" y="-26" width="52" height="52" color="#0b0b0b"/></g>
+          <text x="24" y="40" fill="#f6f5f0" font-family="JetBrains Mono" font-size="12">FOUNDERS · INVESTORS · MENTORS</text>
+          <text x="24" y="412" fill="#efe31b" class="an" font-size="44">SPHERE+</text>
+        </svg>
+        <span class="plus" style="left:14px;top:56px;color:#f6f5f0"></span><span class="plus" style="right:14px;bottom:14px;color:#f6f5f0"></span>
+      </div>
+      <div class="info">
+        <div class="code mono"><span>AK-SS / 01</span><span>Platform</span></div>
+        <h3>StartupSphere+</h3>
+        <p>A startup ecosystem platform that connects founders, investors and mentors in one place, with role-based dashboards and startup management features.</p>
+        <dl class="mono"><dt>Type</dt><dd>Web platform</dd><dt>Users</dt><dd>Founders, investors, mentors</dd><dt>Core</dt><dd>Role-based dashboards, startup management</dd></dl>
+        <div class="ft mono"><span class="bar"></span><span>Release 01</span><a href="https://github.com/akshukisku" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div>
+    </article>
+
+    <article class="pj">
+      <div class="art">
+        <svg class="big" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="440" fill="#e3e1da"/>
+          <g fill="none" stroke="#0b0b0b" stroke-width="3"><path d="M150 70v-30h30M420 40h30v30M450 330v30h-30M180 360h-30v-30"/></g>
+          <g transform="translate(300 200)">
+            <ellipse rx="92" ry="120" fill="#0b0b0b"/>
+            <path d="M0-120A92 120 0 0 1 0 120z" fill="#efe31b"/>
+            <g fill="#e3e1da"><rect x="-58" y="-34" width="34" height="12"/><rect x="24" y="-34" width="34" height="12"/><rect x="-6" y="0" width="12" height="34"/><rect x="-38" y="58" width="76" height="10"/></g>
+          </g>
+          <rect class="scan" x="140" y="70" width="320" height="4" fill="#ff3b30"/>
+          <path d="M40 395 Q80 345 120 395 T200 395 T280 395 T360 395 T440 395 T520 395 T600 395" fill="none" stroke="#0b0b0b" stroke-width="2.5"/>
+          <text x="24" y="36" fill="#0b0b0b" font-family="JetBrains Mono" font-size="12">SCAN // REAL OR SYNTHETIC?</text>
+          <g font-family="JetBrains Mono" font-size="13" font-weight="700"><rect x="470" y="120" width="104" height="30" fill="#0b0b0b"/><text x="480" y="140" fill="#efe31b">REAL  ?</text><rect x="470" y="160" width="104" height="30" fill="#ff3b30"/><text x="480" y="180" fill="#0b0b0b" class="blink">FAKE  ?</text></g>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="code mono"><span>AK-DF / 02</span><span>AI / ML</span></div>
+        <h3>Deepfake AI Detection</h3>
+        <p>Detects deepfake media using Python, Django, TensorFlow / Keras and computer vision — a model behind a web app that tells real from synthetic.</p>
+        <dl class="mono"><dt>Model</dt><dd>TensorFlow / Keras</dd><dt>Vision</dt><dd>Computer vision pipeline</dd><dt>Web</dt><dd>Python, Django</dd></dl>
+        <div class="ft mono"><span class="bar"></span><span>Release 02</span><a href="https://github.com/akshukisku" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div>
+    </article>
+
+    <article class="pj">
+      <div class="art">
+        <svg class="big" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="440" fill="#efe31b"/>
+          <g id="agri" fill="#0b0b0b"></g>
+          <g transform="translate(410 150)"><path d="M0 120C-90 60-80-50 40-110 70 0 70 70 0 120z" fill="#0b0b0b"/><path d="M0 120C10 40 25-30 40-110" stroke="#efe31b" stroke-width="6" fill="none"/><path d="M8 60l-34-18M18 20l-30-22M28-30l-22-24" stroke="#efe31b" stroke-width="4"/></g>
+          <g fill="none" stroke="#0b0b0b" stroke-width="3"><path d="M330 60v-26h26M520 34h26v26M546 360v26h-26M356 386h-26v-26"/></g>
+          <text x="24" y="36" fill="#0b0b0b" font-family="JetBrains Mono" font-size="12">CROP HEALTH // PREDICT</text>
+          <text x="24" y="412" fill="#0b0b0b" class="an" font-size="44">AGRI-VISION</text>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="code mono"><span>AK-AV / 03</span><span>AgriTech</span></div>
+        <h3>AGRI-VISION</h3>
+        <p>Crop and plant disease management with prediction workflows and role-based admin functionality — helping catch disease early and keep records in one place.</p>
+        <dl class="mono"><dt>Focus</dt><dd>Crop and plant disease</dd><dt>Core</dt><dd>Prediction workflows</dd><dt>Access</dt><dd>Role-based admin</dd></dl>
+        <div class="ft mono"><span class="bar"></span><span>Release 03</span><a href="https://github.com/akshukisku" target="_blank" rel="noopener">View on GitHub →</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT + FOOTER ============ -->
+<style>
+#contact{background:var(--k)}
+.ct{position:relative;background:var(--y);color:var(--k);padding:clamp(26px,4vw,56px);clip-path:polygon(0 0,calc(100% - 64px) 0,100% 64px,100% 100%,64px 100%,0 calc(100% - 64px))}
+.ct .ics{position:absolute;right:clamp(24px,5vw,72px);top:clamp(70px,9vw,120px);display:grid;grid-template-columns:repeat(3,clamp(48px,6vw,92px));gap:clamp(10px,1.6vw,22px);color:var(--k)}.ct .ics svg{width:100%;height:auto}@media(max-width:820px){.ct .ics{position:static;grid-template-columns:repeat(6,40px);margin-bottom:18px}}
+.ct h2{font:900 clamp(52px,10vw,164px)/.85 var(--g);letter-spacing:-.045em;margin:10px 0 26px;text-transform:uppercase}
+.ct .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--k);color:var(--y);text-decoration:none;font:800 16px var(--g);padding:18px 24px;min-height:44px;text-transform:uppercase;will-change:transform}
+.btn:focus-visible{outline:3px solid var(--k);outline-offset:4px}
+.ct .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:2px solid var(--k);margin-top:30px;padding-top:16px}
+.ct .meta b{display:block;font:800 18px var(--g)}
+footer{padding:40px max(4vw,16px) 26px;border-top:1px solid var(--ln);background:var(--k)}
+footer .big{color:var(--w)}footer .big svg{width:100%;height:auto;display:block}
+footer .fr{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:22px;color:var(--m)}
+footer .fr .bar{color:var(--m);height:26px;width:120px}
+@media(max-width:700px){.ct .meta{grid-template-columns:1fr}}
+</style>
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="ct">
+      <div class="mono" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span>■ AK_0213F — Contact</span><span class="jp">一緒に作ろう</span></div>
+      <div class="ics" aria-hidden="true"><svg viewBox="0 0 64 64" class="ic-r"><use href="#i-flower"/></svg><svg viewBox="0 0 64 64"><use href="#i-star"/></svg><svg viewBox="0 0 64 64" class="ic-r"><use href="#i-target"/></svg><svg viewBox="0 0 64 64"><use href="#i-globe"/></svg><svg viewBox="0 0 64 64" class="ic-r"><use href="#i-orbit"/></svg><svg viewBox="0 0 64 64"><use href="#i-in"/></svg></div>
+      <h2 id="cth">Let's<br>build_</h2>
+      <div class="row">
+        <a class="btn mag" href="https://github.com/akshukisku" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 64 64"><use href="#i-target"/></svg>github.com/akshukisku</a>
+        <span class="mono" style="max-width:36ch">Got an idea, a project or a bug to squash? Say hi on GitHub.</span>
+      </div>
+      <div class="meta mono"><div><span>Base</span><b>Kolkata, India</b></div><div><span>Status</span><b>Independent / Student</b></div><div><span>Open to</span><b>Collabs + new projects</b></div></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="big" id="fbig">{{WM_FULL}}</div>
+  <div class="fr mono"><span class="bar"></span><span>© 2026 Akshay Kisku</span><span>AK/Studio — Kolkata</span><span>Built with GSAP</span><a href="#top" style="margin-left:auto;text-decoration:none;padding:10px 0" data-scr>Back to top ↑</a></div>
+</footer>
+
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'rm':'js')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- static content built from data ---------- */
+const STACK=[['LANG',['JS','JavaScript'],['TS','TypeScript'],['Py','Python']],
+ ['FRONT',['Ht','HTML'],['Cs','CSS'],['Re','React.js'],['Nx','Next.js'],['Tw','Tailwind CSS'],['Sh','Shadcn UI']],
+ ['BACK',['No','Node.js'],['Ex','Express.js'],['Dj','Django'],['Ra','REST APIs']],
+ ['DATA',['Mg','MongoDB'],['Sb','Supabase'],['Aw','Appwrite']],
+ ['STATE',['Zu','Zustand'],['Rx','Redux Toolkit'],['Tq','TanStack Query']],
+ ['AI',['Tf','TensorFlow'],['Ke','Keras'],['Cv','OpenCV']],
+ ['TOOL',['Gt','Git'],['Gh','GitHub'],['Vs','VS Code'],['Pm','Postman'],['Fg','Figma']]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+$('#spec').innerHTML=STACK.flatMap(([layer,...items])=>items.map(([g,name])=>{n++;return `<div class="sc" tabindex="0"><span class="g">${esc(g)}</span><span class="l mono"><span data-nm="${esc(name)}">[${esc(name)}]</span><span>+ ${esc(layer)}</span></span></div>`})).join('');
+$('#legend').innerHTML=STACK.map(([l,...i])=>`<span><b>${l}</b> ${i.length}</span>`).join('')+`<span><b>TOTAL</b> ${n}</span>`;
+const words=['React.js','Next.js','Node.js','Django','TensorFlow','Tailwind CSS','MongoDB','OpenCV','TypeScript','Supabase'];
+const seg=words.map(w=>`<span>${esc(w)}<svg viewBox="0 0 64 64"><use href="#i-star"/></svg></span>`).join('');
+$('#mqt').innerHTML=`<div style="display:flex">${seg}</div><div style="display:flex" aria-hidden="true">${seg}</div>`;
+/* decorative spec matrix: mirrored pattern seeded from the name */
+{let s=0;for(const c of 'AKSHAYKISKU')s=(s*31+c.charCodeAt(0))>>>0;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;const cells=[];
+ for(let y=0;y<13;y++){const row=[];for(let x=0;x<7;x++)row.push(r()>.48);for(let x=0;x<13;x++){const v=row[x<7?x:12-x];cells.push(`<i class="${v?'':'o'}"></i>`)}}$('#mx').innerHTML=cells.join('')}
+/* agri dot field */
+{const g=$('#agri');let h='';for(let y=0;y<9;y++)for(let x=0;x<11;x++){const r=3+((x*7+y*3)%5);h+=`<circle cx="${30+x*26}" cy="${70+y*34}" r="${r}" opacity="${.25+((x+y)%4)*.18}"/>`}g.innerHTML=h}
+/* clock */
+const clk=$('#clk');const tick=()=>{try{clk.textContent='KOL '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})}catch(e){}};tick();setInterval(tick,1000);
+
+/* ---------- motion ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ld=$('#ld');
+if(!window.gsap||reduce){ if(ld) ld.remove(); }
+else{
+gsap.registerPlugin(ScrollTrigger,SplitText,ScrambleTextPlugin);
+const fit=()=>ScrollTrigger.refresh();
+
+/* custom cursor */
+const cur=$('#cur');
+if(matchMedia('(pointer:fine)').matches){const xt=gsap.quickTo(cur,'x',{duration:.25,ease:'power3'}),yt=gsap.quickTo(cur,'y',{duration:.25,ease:'power3'});
+ addEventListener('pointermove',e=>{xt(e.clientX);yt(e.clientY);cur.style.opacity=1});gsap.to(cur,{rotation:90,repeat:-1,duration:6,ease:'none'});
+ $$('a,.sc,.cap,.btn').forEach(el=>{el.addEventListener('pointerenter',()=>gsap.to(cur,{scale:1.8,duration:.25}));el.addEventListener('pointerleave',()=>gsap.to(cur,{scale:1,duration:.25}))})}
+
+/* scramble on hover */
+$$('[data-scr]').forEach(a=>{const t=a.textContent;a.addEventListener('pointerenter',()=>gsap.to(a,{duration:.6,scrambleText:{text:t,chars:'AKSHY01_/<>#',speed:.6}}))});
+$$('.sc').forEach(c=>{const l=$('[data-nm]',c),t=l.textContent;c.addEventListener('pointerenter',()=>gsap.to(l,{duration:.5,scrambleText:{text:t,chars:'01#/_',speed:.8}}))});
+
+/* preloader -> hero intro */
+const hero=gsap.timeline({paused:true,defaults:{ease:'expo.out'}});
+hero.from('#rv1',{attr:{y:452,height:0},duration:1.3}).from('#rv2',{attr:{y:928,height:0},duration:1.3},.14)
+    .from('#nmimg',{scale:1.35,transformOrigin:'50% 30%',duration:1.8},0)
+    .fromTo('#nmscan',{attr:{y:-40},opacity:.9},{attr:{y:1040},opacity:.9,duration:1.1,ease:'power2.inOut'},.25)
+    .set('#nmscan',{opacity:0})
+    .from('.hr',{y:24,opacity:0,duration:1,stagger:.06},.35)
+    .from('nav.top',{yPercent:-100,duration:.9},.2);
+const lt=gsap.timeline({onComplete:()=>{ld.remove();hero.play()}});
+const cnt={v:0};
+lt.from('#ld .wm path',{yPercent:120,opacity:0,stagger:.03,duration:.6,ease:'power3.out'})
+  .to(cnt,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>{$('#ldn').textContent=String(Math.round(cnt.v)).padStart(3,'0');$('#ldb').style.width=cnt.v+'%'}},.1)
+  .to('#ld .in',{opacity:0,y:-20,duration:.35})
+  .to(ld,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'});
+gsap.set(ld,{clipPath:'inset(0 0 0% 0)'});
+
+/* hero: photo drifts inside the letters with the mouse and on scroll */
+const nm=$('.name');const ix=gsap.quickTo('#nmimg','x',{duration:.8,ease:'power3'}),iy=gsap.quickTo('#nmimg','y',{duration:.8,ease:'power3'});
+nm.addEventListener('pointermove',e=>{const r=nm.getBoundingClientRect();ix(((e.clientX-r.left)/r.width-.5)*-40);iy(((e.clientY-r.top)/r.height-.5)*-30)});
+nm.addEventListener('pointerleave',()=>{ix(0);iy(0)});
+gsap.to('.cv',{yPercent:12,opacity:.35,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+
+/* release panel */
+gsap.from('.rel',{clipPath:'polygon(0 0,0 0,0 0,0 0,0 0,0 0,0 100%,0 100%,0 100%)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:'.rel',start:'top 80%'}});
+const sp=SplitText.create('#relh',{type:'chars',mask:'chars'});
+gsap.from(sp.chars,{yPercent:110,stagger:.025,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'#relh',start:'top 85%'}});
+gsap.from('#mx i',{scale:0,stagger:{each:.002,from:'random'},duration:.4,scrollTrigger:{trigger:'#mx',start:'top 90%'}});
+$$('[data-count]').forEach(b=>{const o={v:0},t=+b.dataset.count;gsap.to(o,{v:t,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:()=>b.textContent=String(Math.round(o.v)).padStart(2,'0')})});
+
+/* lookbook */
+gsap.fromTo('#shotimg',{xPercent:-50,yPercent:8,scale:1.08},{xPercent:-50,yPercent:-4,scale:1,ease:'none',scrollTrigger:{trigger:'#shot',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.shot .ov path',{opacity:0,yPercent:60,stagger:.04,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#shot',start:'top 60%'}});
+
+/* marquee: speed and direction follow the scroll */
+const mq=gsap.to('#mqt',{xPercent:-50,repeat:-1,duration:22,ease:'none'});
+let dir=1;ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();if(v)dir=v>0?1:-1;gsap.to(mq,{timeScale:dir*Math.min(5,1+Math.abs(v)/400),duration:.2,overwrite:true});gsap.to(mq,{timeScale:dir,duration:1.2,delay:.2})}});
+
+/* dot-matrix titles */
+$$('.dt').forEach(h=>{const s=SplitText.create(h,{type:'chars'});gsap.from(s.chars,{opacity:0,y:20,stagger:{each:.04,from:'random'},duration:.5,scrollTrigger:{trigger:h,start:'top 85%'}})});
+
+/* capabilities + specimen */
+gsap.from('.cap',{y:60,opacity:0,stagger:.1,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.caps',start:'top 80%'}});
+gsap.to('.spin',{rotation:360,repeat:-1,duration:14,ease:'none',transformOrigin:'50% 50%'});
+gsap.from('.sc',{opacity:0,scale:.9,stagger:{each:.025,grid:'auto',from:'start'},duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#spec',start:'top 80%'}});
+
+/* project art loops */
+gsap.to('.orb',{rotation:360,repeat:-1,duration:16,ease:'none',svgOrigin:'0 0'});
+gsap.to('.orb2',{rotation:-360,repeat:-1,duration:24,ease:'none',svgOrigin:'0 0'});
+gsap.to('.scan',{attr:{y:330},repeat:-1,yoyo:true,duration:2.2,ease:'sine.inOut'});
+gsap.to('.blink',{opacity:.2,repeat:-1,yoyo:true,duration:.5,ease:'steps(1)'});
+gsap.to('#agri circle',{scale:.4,transformOrigin:'50% 50%',repeat:-1,yoyo:true,duration:1.2,stagger:{each:.02,from:'center',grid:[9,11]},ease:'sine.inOut'});
+
+/* projects: pinned horizontal rail on wide screens */
+const mm=gsap.matchMedia();
+mm.add('(min-width: 901px)',()=>{const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
+ const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+ $$('.pj').forEach((p,i)=>gsap.from($('.info',p).children,{y:30,opacity:0,stagger:.06,duration:.6,scrollTrigger:i?{trigger:p,containerAnimation:tw,start:'left 75%'}:{trigger:'#work',start:'top 55%'}}));});
+mm.add('(max-width: 900px)',()=>{$$('.pj').forEach(p=>gsap.from(p,{y:60,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 85%'}}))});
+
+/* contact */
+const ch=SplitText.create('#cth',{type:'chars',mask:'chars'});
+gsap.from(ch.chars,{yPercent:120,rotate:8,stagger:.03,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.ct',start:'top 75%'}});
+$$('.mag').forEach(b=>{const xq=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),yq=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();xq((e.clientX-r.left-r.width/2)*.3);yq((e.clientY-r.top-r.height/2)*.4)});b.addEventListener('pointerleave',()=>{xq(0);yq(0)})});
+gsap.to('.ic-r',{rotation:360,repeat:-1,duration:10,ease:'none',transformOrigin:'50% 50%'});
+gsap.from('.ics svg',{scale:0,stagger:.08,duration:.6,ease:'back.out(2)',scrollTrigger:{trigger:'.ct',start:'top 70%'}});
+gsap.from('#fbig path',{yPercent:100,opacity:0,stagger:.03,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 90%'}});
+
+document.fonts&&document.fonts.ready.then(fit);addEventListener('load',fit);
+}
+}
+</script>
+</body>
+</html>

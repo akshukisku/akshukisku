@@ -328,7 +328,7 @@ def work():
     left = [('Full-Stack Web Apps', 'React.js  ·  Next.js  ·  Node.js', '', ['End-to-end apps with Express.js', 'and Django back ends.']),
             ('Frontend Experiences', 'Tailwind CSS  ·  Shadcn UI', '', ['Fast, polished UIs with Zustand', 'and TanStack Query.']),
             ('AI + Computer Vision', 'TensorFlow  ·  Keras  ·  OpenCV', '', ['ML models and vision pipelines', 'written in Python.'])]
-    right = [('StartupSphere+', 'Platform', 'Next.js', ['Ecosystem for founders, investors', 'and mentors, with role dashboards.']),
+    right = [('StartupSphere+', 'Platform', 'Dashboards', ['Ecosystem for founders, investors', 'and mentors, with role dashboards.']),
              ('Deepfake AI Detection', 'AI / ML', 'Django', ['Detects deepfake media with', 'TensorFlow/Keras and vision.']),
              ('AGRI-VISION', 'AgriTech', 'Prediction', ['Crop and plant disease care with', 'prediction and admin workflows.'])]
     timeline(s, 80, 168, left, 380)
