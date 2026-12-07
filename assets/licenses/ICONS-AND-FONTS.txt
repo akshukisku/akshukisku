@@ -1,9 +1,9 @@
 Fonts (all under the SIL Open Font License 1.1, full texts in the OFL files here), Latin subsets, WOFF2,
 embedded as base64 inside the SVGs, from the @fontsource npm packages:
-- Archivo Black (c) The Archivo Black Project Authors
-- Space Grotesk (c) The Space Grotesk Project Authors
-- JetBrains Mono (c) The JetBrains Mono Project Authors
+- Press Start 2P (c) The Press Start 2P Project Authors
+- Silkscreen (c) The Silkscreen Project Authors
+- VT323 (c) The VT323 Project Authors
 
-Icons: Simple Icons (https://simpleicons.org, CC0 1.0 for the icon files) via the npm package "simple-icons".
-The icons are trademarks of their respective owners. Zustand, REST APIs and VS Code have no Simple Icons mark,
-so they appear as text chips only.
+All pixel art (computer, icons, planet, shiba, project thumbnails) is original and drawn in code
+by tools/build_retro.py. Regenerate the panels with:
+  FONTDIR=<folder with unpacked @fontsource/press-start-2p, silkscreen, vt323> python3 tools/build_retro.py assets
