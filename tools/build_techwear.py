@@ -10,6 +10,8 @@ import base64, io, os, re, sys, html, math, random
 from PIL import Image, ImageEnhance
 from fontTools.ttLib import TTFont
 from fontTools import subset
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'portfolio', 'tools'))
@@ -211,6 +213,21 @@ def dot_title(svg, x, y, text, size=64, fill=W, delay=0):
     svg.add(f'<rect x="{x + tw_ + 8}" y="{y - 4}" width="{size * .5}" height="{size * .1}" fill="{fill}" class="blink"/>')
 
 
+def glyph_row(word_, f, size, baseline, width):
+    """SVG path data for one line of text, stretched horizontally to exactly `width` (like textLength)."""
+    t = _tt[f]; cm = t.getBestCmap(); gs = t.getGlyphSet(); upm = t['head'].unitsPerEm
+    names = [cm[ord(c)] for c in word_]
+    adv = sum(t['hmtx'][n][0] for n in names)
+    sx, sy = width / adv, size / upm
+    out, x = '', 0
+    for n in names:
+        pen = SVGPathPen(gs, lambda v: f'{v:.1f}'.rstrip('0').rstrip('.'))
+        gs[n].draw(TransformPen(pen, (sx, 0, 0, -sy, x * sx, baseline)))
+        out += pen.getCommands()
+        x += t['hmtx'][n][0]
+    return out
+
+
 # ================================================================ 1. COVER (hero)
 def cover():
     W_, H_ = 1000, 860
@@ -219,9 +236,7 @@ def cover():
             'through them. Around it: Full Stack Quarterly, issue 01, winter 2026; Japanese text reading "shaping the '
             'future with code"; a cover feature, "The full stack one"; Kolkata, India; scalable, performant, impactful.')
     s.css.append("""
-@keyframes rv{from{transform:scaleY(1)}to{transform:scaleY(0)}}.rv{transform-box:fill-box;transform-origin:50% 0;animation:rv 1.4s cubic-bezier(.87,0,.13,1) both}
-@keyframes scan{0%{transform:translateY(-60px)}60%,100%{transform:translateY(980px)}}.scan{animation:scan 6s cubic-bezier(.65,0,.35,1) 1.6s infinite}
-@keyframes br{from{transform:scale(1.12)}to{transform:scale(1)}}.br{transform-box:fill-box;transform-origin:50% 30%;animation:br 2.6s cubic-bezier(.16,1,.3,1) both}
+@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi 1.2s ease-out both}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0)}}.cue{transform-box:fill-box;transform-origin:50% 0;animation:cue 1.6s ease-in-out infinite}
 """)
     s.defs.append('<pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#000" opacity=".09"/></pattern>')
@@ -252,21 +267,18 @@ def cover():
     ph = Image.open(PHOTO).convert('RGBA').resize((740, 987), Image.LANCZOS)
     rgb = ImageEnhance.Color(ph.convert('RGB')).enhance(.85)
     ph = Image.merge('RGBA', (*rgb.split(), ph.getchannel('A')))
-    bg.paste(ph, (130, -24), ph)
+    bg.paste(ph, (290, -24), ph)  # face sits inside the H
     b = io.BytesIO(); bg.save(b, 'JPEG', quality=80, optimize=True, progressive=True)
     img = base64.b64encode(b.getvalue()).decode()
+    # The name is drawn as glyph outlines, not <text>: the clip and the faint outline then share one exact
+    # geometry (a <text> clip with textLength renders a few px off the stroked copy), and nothing depends on
+    # how a renderer treats fonts inside a clipPath.
     rows = [('AKSHAY', 447), ('KISKU', 916)]
-    s.used['ANTON'].update('AKSHAYKISKU')
-    txt = lambda w, y, extra='': (f'<text x="0" y="{y}" textLength="1000" lengthAdjust="spacingAndGlyphs" '
-                                  f'font-family="ANTON" font-size="520"{extra}>{w}</text>')
-    s.defs.append('<clipPath id="nm">' + ''.join(txt(w, y) for w, y in rows) + '</clipPath>')
-    s.add(f'<g transform="translate({NX} {NY}) scale({sc:g})">'
-          f'<g clip-path="url(#nm)"><g class="br"><image href="data:image/jpeg;base64,{img}" width="1000" height="924"/></g>'
-          f'<rect class="scan" x="0" y="0" width="1000" height="22" fill="{Y}" opacity=".9"/></g>'
-          + ''.join(txt(w, y, ' fill="none" stroke="#0b0b0b" stroke-opacity=".18" stroke-width="2"') for w, y in rows) +
-          # paper-coloured covers retract upward, so each row rises into view
-          f'<rect class="rv" x="-6" y="-10" width="1012" height="466" fill="{P}" style="animation-delay:.15s"/>'
-          f'<rect class="rv" x="-6" y="462" width="1012" height="466" fill="{P}" style="animation-delay:.32s"/>'
+    d = ''.join(glyph_row(w, 'ANTON', 520, y, 1000) for w, y in rows)
+    s.defs.append(f'<clipPath id="nm"><path d="{d}"/></clipPath>')
+    s.add(f'<g transform="translate({NX} {NY}) scale({sc:g})" class="fi" style="animation-delay:.15s">'
+          f'<g clip-path="url(#nm)"><image href="data:image/jpeg;base64,{img}" width="1000" height="924"/></g>'
+          f'<path d="{d}" fill="none" stroke="{K}" stroke-opacity=".18" stroke-width="2"/>'
           '</g>')
     name_bottom = NY + 924 * sc
 
