@@ -2,7 +2,7 @@
 
 <img src="./assets/tw-cover.svg?v=1" alt="AKSHAY KISKU, Full Stack Quarterly issue 01: the name in giant letters with Akshay's photo inside them. Full stack developer, Kolkata, India. Scalable, performant, impactful." width="100%">
 
-<a href="https://kisku-portfolio.vercel.app/"><img src="./assets/tw-btn-live.svg?v=1" alt="View live portfolio" height="64"></a>
+<a href="https://kisku-portfolio.vercel.app/" target="_blank" ><img src="./assets/tw-btn-live.svg?v=1" alt="View live portfolio" height="64"></a>
 
 <img src="./assets/tw-about.svg?v=1" alt="About: I'm Akshay Kisku, a full stack developer from Kolkata, India. I build scalable, performant and impactful web experiences, from React and Next.js interfaces to Node.js, Express and Django back ends, and I'm going deeper into AI, machine learning and computer vision. 27 tools, 7 layers, 3 featured projects, always learning." width="100%">
 
@@ -22,6 +22,6 @@
 <img src="./assets/tw-contact.svg?v=1" alt="Let's build. github.com/akshukisku. Base: Kolkata, India. Status: independent / student. Open to collabs and new projects." width="100%">
 
 <a href="https://github.com/akshukisku"><img src="./assets/tw-btn-github.svg?v=1" alt="GitHub @akshukisku" height="64"></a>
-<a href="https://kisku-portfolio.vercel.app/"><img src="./assets/tw-btn-live.svg?v=1" alt="View live portfolio" height="64"></a>
+<a href="https://kisku-portfolio.vercel.app/" target="_blank" ><img src="./assets/tw-btn-live.svg?v=1" alt="View live portfolio" height="64"></a>
 
 </div>
