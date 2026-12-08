@@ -139,7 +139,8 @@ class Svg:
 BASE_CSS = """
 .fb{transform-box:fill-box}
 @keyframes bl{50%{opacity:0}}.blink{animation:bl 1s steps(1) infinite}
-@keyframes up{from{transform:translateY(34px);opacity:0}to{transform:none;opacity:1}}.up{animation:up .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes up{from{opacity:0}to{opacity:1}}.up{animation:up .9s ease-out both}
+@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi 1.2s ease-out both}
 @keyframes spin{to{transform:rotate(360deg)}}.spin{transform-box:fill-box;transform-origin:center;animation:spin 12s linear infinite}
 @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.55)}}.twk{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
 @keyframes ap{from{fill-opacity:0}to{fill-opacity:1}}
@@ -236,7 +237,6 @@ def cover():
             'through them. Around it: Full Stack Quarterly, issue 01, winter 2026; Japanese text reading "shaping the '
             'future with code"; a cover feature, "The full stack one"; Kolkata, India; scalable, performant, impactful.')
     s.css.append("""
-@keyframes fi{from{opacity:0}to{opacity:1}}.fi{animation:fi 1.2s ease-out both}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0)}}.cue{transform-box:fill-box;transform-origin:50% 0;animation:cue 1.6s ease-in-out infinite}
 """)
     s.defs.append('<pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#000" opacity=".09"/></pattern>')
@@ -334,20 +334,12 @@ def cover():
 
 # ================================================================ 2. RELEASE SHEET (about)
 def odometer(s, x, y, size, value, delay, f='ANTON', fill=K):
-    """Digits roll from 0 to the value, like a counter."""
-    lh = size * 1.05
-    cap = size * 0.86
-    cid = f'od{x:g}{y:g}'.replace('.', '')
-    s.defs.append(f'<clipPath id="{cid}"><rect x="{x - 4}" y="{y - size}" width="{size * 1.3}" height="{size * 1.06}"/></clipPath>')
+    """Stat number: the digits fade in one after another (no vertical roll)."""
     cx = x
     for j, ch in enumerate(value):
-        d = int(ch)
-        col = ''.join(f'<text x="{cx:g}" y="{y + i * lh:g}" font-family="{f}" font-size="{size}" fill="{fill}">{i}</text>' for i in range(10))
-        s.used[f].update('0123456789')
-        k = f'r{cid}{j}'
-        s.css.append(f'@keyframes {k}{{from{{transform:translateY(0)}}to{{transform:translateY(-{d * lh:.1f}px)}}}}'
-                     f'.{k}{{animation:{k} 2s cubic-bezier(.16,1,.3,1) {delay + j * .12:.2f}s both}}')
-        s.add(f'<g clip-path="url(#{cid})"><g class="{k}">{col}</g></g>')
+        s.used[f].update(ch)
+        s.add(f'<text x="{cx:g}" y="{y:g}" font-family="{f}" font-size="{size}" fill="{fill}" class="fi" '
+              f'style="animation-delay:{delay + j * .12:.2f}s">{ch}</text>')
         cx += tw('0', f, size)
 
 
@@ -361,7 +353,6 @@ def release():
     s.css.append("""
 @keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}.wipe{transform-box:fill-box;transform-origin:0 50%;animation:wipe 1.2s cubic-bezier(.87,0,.13,1) both}
 @keyframes fl{0%,100%{opacity:1}50%{opacity:.15}}.f1{animation:fl 2.2s steps(1) infinite}.f2{animation:fl 3.1s steps(1) .7s infinite}.f3{animation:fl 2.7s steps(1) 1.3s infinite}
-@keyframes ch{from{transform:translateY(110%)}to{transform:none}}.ch{animation:ch .9s cubic-bezier(.16,1,.3,1) both}
 """)
     s.add(f'<rect width="{W_}" height="{H_}" fill="{K}"/>')
     x0, y0, x1, y1 = 24, 24, 976, 696
@@ -411,10 +402,9 @@ def release():
         hs -= 1
     for i, ln in enumerate(['FULL STACK', 'DEVELOPER']):
         by = 222 + i * hs * .88
-        s.defs.append(f'<clipPath id="hl{i}"><rect x="{rx - 4}" y="{by - hs * .78}" width="{rw + 10}" height="{hs * .92}"/></clipPath>')
         s.used['A9'].update(ln)
-        s.add(f'<g clip-path="url(#hl{i})"><g class="ch" style="animation-delay:{.7 + i * .15}s">'
-              f'<text x="{rx}" y="{by:.0f}" font-family="A9" font-size="{hs}" letter-spacing="{-hs * .035:.1f}" fill="{K}">{ln}</text></g></g>')
+        s.add(f'<text x="{rx}" y="{by:.0f}" font-family="A9" font-size="{hs}" letter-spacing="{-hs * .035:.1f}" fill="{K}" '
+              f'class="fi" style="animation-delay:{.7 + i * .15}s">{ln}</text>')
     dw = tw('DEVELOPER', 'A9', hs, -hs * .035)
     s.add(f'<rect x="{rx + dw + 4:.0f}" y="{222 + hs * .88 - 8:.0f}" width="{hs * .5:.0f}" height="{hs * .09:.0f}" fill="{K}" class="blink"/>')
     bio = ("I'm Akshay Kisku, a full stack developer from Kolkata, India. I build scalable, performant and impactful "
@@ -540,9 +530,10 @@ def stack():
         out = []
         s.used['ANTON'].update(big)
         out.append(f'<text x="{x + 14}" y="{y + 66}" font-family="ANTON" font-size="58" fill="{fg}">{esc(big)}</text>')
-        nm = f'[{name}]'
-        while tw(nm, 'MONO', 9) > cw - 28 - tw('+ ' + layer, 'MONO', 9) - 8:
-            nm = nm[:-2] + ']'
+        words_ = name.split()
+        while tw(f'[{" ".join(words_)}]', 'MONO', 9) > cw - 28 - tw('+ ' + layer, 'MONO', 9) - 12 and len(words_) > 1:
+            words_.pop()
+        nm = f'[{" ".join(words_)}]'
         s.used['MONO'].update(nm + '+ ' + layer)
         out.append(f'<text x="{x + 14}" y="{y + ch - 14}" font-family="MONO" font-size="9" fill="{sub}">{esc(nm)}</text>')
         out.append(f'<text x="{x + cw - 12}" y="{y + ch - 14}" font-family="MONO" font-size="9" fill="{sub}" text-anchor="end">+ {esc(layer)}</text>')
@@ -700,8 +691,7 @@ def contact():
     s = Svg(W_, 900, "Let's build",
             "Contact panel: Let's build. github.com/akshukisku. Got an idea, a project or a bug to squash? Say hi on GitHub. "
             'Base: Kolkata, India. Status: independent / student. Open to collabs and new projects. Footer: AKSHAY KISKU wordmark.')
-    s.css.append('@keyframes ch{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}.ch{transform-box:fill-box;transform-origin:0 100%;animation:ch 1s cubic-bezier(.16,1,.3,1) both}'
-                 '@keyframes popi{from{transform:scale(0)}to{transform:scale(1)}}.popi{transform-box:fill-box;transform-origin:center;animation:popi .6s cubic-bezier(.34,1.56,.64,1) both}')
+    s.css.append('@keyframes popi{from{transform:scale(0)}to{transform:scale(1)}}.popi{transform-box:fill-box;transform-origin:center;animation:popi .6s cubic-bezier(.34,1.56,.64,1) both}')
     s.add(f'<rect width="{W_}" height="900" fill="{K}"/>')
     x0, y0, x1, y1 = 24, 24, 976, 560
     c = 64
@@ -717,13 +707,12 @@ def contact():
     hs = 150
     for i, ln in enumerate(["LET'S", 'BUILD']):
         by = 220 + i * hs * .86
-        s.defs.append(f'<clipPath id="cl{i}"><rect x="40" y="{by - hs * .82:.0f}" width="600" height="{hs * .9:.0f}"/></clipPath>')
         x = 62; g = ''
         for j, chh in enumerate(ln):
             s.used['A9'].update(chh)
-            g += f'<text x="{x:.1f}" y="{by:.0f}" font-family="A9" font-size="{hs}" fill="{K}" class="ch" style="animation-delay:{.3 + i * .18 + j * .05:.2f}s">{esc(chh)}</text>'
+            g += f'<text x="{x:.1f}" y="{by:.0f}" font-family="A9" font-size="{hs}" fill="{K}" class="fi" style="animation-delay:{.3 + i * .18 + j * .05:.2f}s">{esc(chh)}</text>'
             x += tw(chh, 'A9', hs, -hs * .045)
-        s.add(f'<g clip-path="url(#cl{i})">{g}</g>')
+        s.add(g)
         if i == 1:
             s.add(f'<rect x="{x + 8:.0f}" y="{by - 8:.0f}" width="{hs * .45:.0f}" height="{hs * .09:.0f}" fill="{K}" class="blink"/>')
     by = 220 + hs * .86 + 50
