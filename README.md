@@ -6,8 +6,6 @@
 
 <img src="./assets/tw-about.svg?v=1" alt="About: I'm Akshay Kisku, a full stack developer from Kolkata, India. I build scalable, performant and impactful web experiences, from React and Next.js interfaces to Node.js, Express and Django back ends, and I'm going deeper into AI, machine learning and computer vision. 27 tools, 7 layers, 3 featured projects, always learning." width="100%">
 
-<img src="./assets/lookbook.svg?v=2" alt="Look 01: Akshay Kisku in glasses and a black hooded jacket, with the AKSHAY KISKU wordmark across the chest." width="100%">
-
 <img src="./assets/tw-marquee.svg?v=1" alt="React.js, Next.js, Node.js, Django, TensorFlow, Tailwind CSS, MongoDB, OpenCV, TypeScript, Supabase" width="100%">
 
 <img src="./assets/tw-capabilities.svg?v=1" alt="Capabilities: full-stack web apps (React.js, Next.js, Node.js, Express.js, Django), frontend experiences (Tailwind CSS, Shadcn UI, Zustand, TanStack Query), APIs and data (REST, MongoDB, Supabase, Appwrite), AI and computer vision (TensorFlow, Keras, OpenCV, Python)." width="100%">
