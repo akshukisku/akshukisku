@@ -11,3 +11,7 @@ by tools/build_retro.py. Regenerate the panels with:
 Glass variant (assets/glass-*.svg, README-glass.md) uses Poppins (c) The Poppins Project Authors, SIL OFL 1.1.
 Regenerate with:
   FONTDIR=<folder with unpacked @fontsource/poppins> python3 tools/build_glass.py assets
+
+Techwear set (assets/tw-*.svg, the main README) uses Anton, Archivo, JetBrains Mono, Doto and
+Noto Sans JP, all SIL OFL 1.1. Regenerate with:
+  FONTDIR=<unpacked @fontsource folders> python3 tools/build_techwear.py portfolio/akshay.webp assets

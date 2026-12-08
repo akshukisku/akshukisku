@@ -23,7 +23,7 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#F47A2A&color_dots=#271C58,#0F7F7A,#22B8B0,#FFC83D,#F47A2A
+            dist/snake.svg?color_snake=#EFE31B&color_dots=#1C1C1C,#4A4710,#8F8A12,#C9C016,#EFE31B
 
 
       - name: push snake.svg to the output branch
