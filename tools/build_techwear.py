@@ -308,9 +308,12 @@ def cover():
     s.t(960, 222, 'KOLKATA, INDIA', 'A8', 8.5, anchor='end', ls=1.2)
     s.add(f'<rect x="916" y="234" width="44" height="1.5" fill="{K}"/>')
     s.t(960, 340, '”', 'A9', 40, anchor='end')
-    s.t(842, 312, '“', 'A9', 40)
-    for i, ln in enumerate(['BUILD. SHIP.', 'LEARN. REPEAT —', 'SCALABLE,', 'PERFORMANT', 'AND IMPACTFUL.']):
-        s.t(846, 340 + i * 17, ln, 'A9', 12.5)
+    # right-aligned to the 960 margin like the rest of the column; the opening mark sits at the widest line
+    quote = ['BUILD. SHIP.', 'LEARN. REPEAT —', 'SCALABLE,', 'PERFORMANT', 'AND IMPACTFUL.']
+    qx = 960 - max(tw(ln, 'A9', 12.5) for ln in quote)
+    s.t(qx - 4, 312, '“', 'A9', 40)
+    for i, ln in enumerate(quote):
+        s.t(960, 340 + i * 17, ln, 'A9', 12.5, anchor='end')
     s.mono_lines(960, 640, ['EST. KOLKATA', 'REACT · NEXT · NODE', 'DJANGO · AI / ML'], 9, '#55534d', 14, anchor='end')
     s.add('</g>')
 
