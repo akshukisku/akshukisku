@@ -7,7 +7,8 @@ Fonts are subset and embedded; the photo is embedded as JPEG.
 Usage: FONTDIR=<folder of unpacked @fontsource packages> python3 tools/build_techwear.py portfolio/akshay.webp assets
 """
 import base64, io, os, re, sys, html, math, random
-from PIL import Image, ImageEnhance
+import numpy as np
+from PIL import Image, ImageEnhance, ImageDraw
 from fontTools.ttLib import TTFont
 from fontTools import subset
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -231,104 +232,173 @@ def glyph_row(word_, f, size, baseline, width):
 
 # ================================================================ 1. COVER (hero)
 def cover():
-    W_, H_ = 1000, 860
-    s = Svg(W_, H_, 'AKSHAY KISKU - Full Stack Quarterly, Issue 01',
-            'Magazine-cover hero: the name AKSHAY KISKU set in giant condensed letters with a photo of Akshay showing '
-            'through them. Around it: Full Stack Quarterly, issue 01, winter 2026; Japanese text reading "shaping the '
-            'future with code"; a cover feature, "The full stack one"; Kolkata, India; scalable, performant, impactful.')
+    """Cyber-poster cover: dark HUD panel in a bone frame, grayscale portrait, techno wordmark, barcode footer."""
+    W_, H_ = 1000, 1260
+    s = Svg(W_, H_, 'AKSHAY KISKU - Full Stack Developer, Issue 01',
+            'Dark cyber-poster cover in a bone-white frame. A grayscale portrait of Akshay Kisku stands in front of a halftone '
+            'disc; the name AKSHAY KISKU is set in a big techno wordmark. Around it: a DEVELOPER ADVISORY / EXPLICIT CODE label, '
+            'stat chips (MAX 100, LVL 07, TLS 27), a Japanese line reading "shaping the future with code", code-style captions, '
+            'a barcode and a FULL STACK compact-disc footer. Kolkata, India. Scalable, performant, impactful.')
     s.css.append("""
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0)}}.cue{transform-box:fill-box;transform-origin:50% 0;animation:cue 1.6s ease-in-out infinite}
+@keyframes mq{to{transform:translateX(-24px)}}.mq{animation:mq 1s linear infinite}
+@keyframes bar{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}.bar{transform-box:fill-box;transform-origin:0 50%;animation:bar 3.2s ease-in-out infinite}
+@keyframes gl{0%,88%,100%{opacity:0;transform:translate(0,0)}90%{opacity:.9;transform:translate(-7px,0)}92%{opacity:.9;transform:translate(6px,2px)}94%{opacity:.9;transform:translate(-3px,-1px)}96%{opacity:0}}.gl{animation:gl 7s steps(1) infinite}
+@keyframes ptr{0%,100%{opacity:1}50%{opacity:.3}}.ptr{animation:ptr 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes hud{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}.hud{animation:hud 3s ease-in-out infinite}
 """)
-    s.defs.append('<pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#000" opacity=".09"/></pattern>')
-    s.add(f'<rect width="{W_}" height="{H_}" fill="{P}"/><rect width="{W_}" height="{H_}" fill="url(#grain)"/>')
+    PX, PY, PW, PH = 24, 24, 952, 1096          # dark panel
+    PHX, PHY, PHW, PHH = 190, 132, 620, 827      # portrait box
+    s.add(f'<rect width="{W_}" height="{H_}" fill="{P}"/>')
+    s.defs.append(f'<clipPath id="pn"><rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="38"/></clipPath>')
+    s.add(f'<rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="38" fill="{K}"/>')
 
-    # header
-    s.add('<g class="up" style="animation-delay:.5s">')
-    s.t(40, 50, 'FULL STACK QUARTERLY', 'A9', 16)
-    s.t(40, 68, 'FOR THE ONES WHO BUILD', 'A5', 10.5, ls=1.2)
-    s.t(40, 86, 'フルスタック・マガジン', 'JP', 11, ls=1.5)
-    s.t(500, 40, 'ISSUE', 'A5', 10.5, anchor='middle', ls=1.5)
-    s.t(500, 92, '01', 'ANTON', 54, anchor='middle')
-    s.t(500, 110, 'WINTER 2026', 'A5', 10.5, anchor='middle', ls=1.5)
-    s.t(960, 56, 'AKSHUKISKU', 'A9', 28, anchor='end')
-    s.t(960, 78, '開発者', 'JP', 15, anchor='end')
-    s.t(960, 96, 'KOLKATA — INDIA', 'A5', 10.5, anchor='end', ls=1.2)
-    s.add(icon('globe', 942, 104, 18, K, 'spin'))
-    s.add('</g>')
-
-    # name block with the photo inside the letters
-    NX, NY, NW = 180, 132, 640
-    sc = NW / 1000
-    # composite the photo onto the dark shade in the name block's own units, then embed as JPEG
-    bg = Image.new('RGB', (1000, 924))
-    for yy in range(924):
-        v = int(0x26 + (0x0e - 0x26) * yy / 924)
-        bg.paste((v, v, v), (0, yy, 1000, yy + 1))
-    ph = Image.open(PHOTO).convert('RGBA').resize((740, 987), Image.LANCZOS)
-    rgb = ImageEnhance.Color(ph.convert('RGB')).enhance(.85)
-    ph = Image.merge('RGBA', (*rgb.split(), ph.getchannel('A')))
-    bg.paste(ph, (290, -24), ph)  # face sits inside the H
-    b = io.BytesIO(); bg.save(b, 'JPEG', quality=80, optimize=True, progressive=True)
+    # ---- portrait: halftone disc + grayscale cutout, composited on the panel colour so it is one JPEG
+    sc2 = 1.4
+    bw, bh = int(PHW * sc2), int(PHH * sc2)
+    bg = Image.new('L', (bw, bh), 0x0b)
+    dr = ImageDraw.Draw(bg)
+    cx, cy, R = bw * .52, bh * .27, bw * .40
+    step = 13
+    for gy in range(0, bh, step):
+        for gx in range(0, bw, step):
+            dd = math.hypot(gx + (gy // step % 2) * step / 2 - cx, gy - cy)
+            if dd < R:
+                r = 1.2 + 4.6 * (1 - dd / R) ** .8
+                x0 = gx + (gy // step % 2) * step / 2
+                dr.ellipse((x0 - r, gy - r, x0 + r, gy + r), fill=0x3a)
+    dr.ellipse((cx - R - 16, cy - R - 16, cx + R + 16, cy + R + 16), outline=0x4a, width=2)
+    ph = Image.open(PHOTO).convert('RGBA').resize((int(bw * .98), int(bw * .98 * 1280 / 960)), Image.LANCZOS)
+    g = ImageEnhance.Contrast(ImageEnhance.Brightness(ph.convert('L')).enhance(1.35)).enhance(1.25)
+    gx0, gy0 = int(bw * .01), int(bh * .02)
+    bg.paste(g, (gx0, gy0), ph.getchannel('A'))
+    # fade to the panel colour at the bottom and the sides, add grain
+    yy = np.arange(bh)[:, None] / bh
+    fade = np.clip(1 - (yy - .62) / .34, 0, 1)
+    xx = np.minimum(np.arange(bw), bw - 1 - np.arange(bw))[None, :] / (bw * .07)
+    m = fade * np.clip(xx, 0, 1)
+    arr = np.array(bg, dtype=float) * m + 0x0b * (1 - m)
+    arr += np.random.default_rng(7).normal(0, 5, arr.shape) * (m > .05)
+    out = Image.fromarray(np.clip(arr, 0, 255).astype('uint8'))
+    b = io.BytesIO(); out.save(b, 'JPEG', quality=76, optimize=True, progressive=True)
     img = base64.b64encode(b.getvalue()).decode()
-    # The name is drawn as glyph outlines, not <text>: the clip and the faint outline then share one exact
-    # geometry (a <text> clip with textLength renders a few px off the stroked copy), and nothing depends on
-    # how a renderer treats fonts inside a clipPath.
-    rows = [('AKSHAY', 447), ('KISKU', 916)]
-    d = ''.join(glyph_row(w, 'ANTON', 520, y, 1000) for w, y in rows)
-    s.defs.append(f'<clipPath id="nm"><path d="{d}"/></clipPath>')
-    s.add(f'<g transform="translate({NX} {NY}) scale({sc:g})" class="fi" style="animation-delay:.15s">'
-          f'<g clip-path="url(#nm)"><image href="data:image/jpeg;base64,{img}" width="1000" height="924"/></g>'
-          f'<path d="{d}" fill="none" stroke="{K}" stroke-opacity=".18" stroke-width="2"/>'
-          '</g>')
-    name_bottom = NY + 924 * sc
+    s.defs.append(f'<image id="ph" href="data:image/jpeg;base64,{img}" width="{PHW}" height="{PHH}"/>')
+    s.add(f'<g clip-path="url(#pn)"><use href="#ph" class="fi" style="animation-delay:.2s" x="{PHX}" y="{PHY}"/>'
+          f'</g>')
 
-    # left column
-    s.add('<g class="up" style="animation-delay:.8s">')
-    s.vt(78, 150, 'コードで、未来を形にする。', 'JP', 22, ls=3)
-    s.vt(112, 150, '— SHAPING THE FUTURE WITH CODE', 'A5', 9.5, ls=2.4)
-    s.add('</g>')
-    fy = 480
-    s.add('<g class="up" style="animation-delay:1s">')
-    s.add(icon('star', 40, fy, 22, K, 'twk'))
-    s.t(40, fy + 46, 'COVER FEATURE', 'MONO', 9.5)
-    s.t(40, fy + 66, 'THE FULL STACK ONE', 'A9', 11.5)
-    s.t(40, fy + 84, '特集：フルスタックの男', 'JP', 11)
-    for i, ln in enumerate(wrap('An in-depth look at Akshay Kisku: React and Next.js on the front, Node.js and Django behind, AI / ML on the horizon.', 'A5', 11.5, 128)):
-        s.t(40, fy + 110 + i * 15.5, ln, 'A5', 11.5, '#2a2a2a')
-    s.add(f'<path d="M48 {fy + 228}a7 7 0 1 0 0 14c6 0 11-14 17-14a7 7 0 1 1 0 14c-6 0-11-14-17-14z" fill="none" stroke="{K}" stroke-width="3"/>')
-    s.t(80, fy + 233, 'ALWAYS', 'A9', 11)
-    s.t(80, fy + 247, 'LEARNING', 'A9', 11)
+    # ---- top tab (notch) with three spinning marks
+    s.add(f'<path d="M316 {PY - 1}h368l-26 62H342z" fill="{P}" stroke="{P}" stroke-width="14" stroke-linejoin="round"/>')
+    for i, nm in enumerate(['cross', 'orbit', 'flower']):
+        s.add(icon(nm, 442 + i * 58 - 18, 38, 34, K, 'spin'))
+    # side notches
+    for sx in (PX, PX + PW):
+        s.add(f'<rect x="{sx - 8}" y="1000" width="16" height="70" rx="8" fill="{P}"/>')
+    s.add(f'<rect x="150" y="{PY - 8}" width="150" height="14" rx="7" fill="{P}"/><rect x="700" y="{PY - 8}" width="150" height="14" rx="7" fill="{P}"/>')
+
+    # ---- left HUD column
+    L = 58
+    s.add('<g class="up" style="animation-delay:.4s">')
+    for i, nm in enumerate(['cross', 'star', 'flower', 'in', 'orbit', 'target', 'star', 'globe']):
+        s.add(icon(nm, L + i * 24, 72, 16, W, 'twk" style="animation-delay:%.1fs' % (i * .3)))
+    for i in range(3):
+        s.add(f'<rect x="{L + i * 26}" y="108" width="20" height="8" fill="{Y}"/>')
+    s.t(L, 140, '00:00.15.12.26', 'MONOB', 11, W)
+    s.t(L, 164, 'DEVELOPER', 'A8', 11, W, ls=9)
+    s.t(L, 214, 'ADVISORY', 'ANTON', 50, W)
+    s.t(L, 240, 'EXPLICIT CODE', 'A9', 14.5, W, ls=1.4)
+    for i, ln in enumerate(wrap('Developers who were not attached to one framework or working for a single stack were called full stack (literally: "people of every layer"). Those who ship from the database to the pixel were called Akshay.', 'A5', 10, 232)):
+        s.t(L, 280 + i * 13.5, ln, 'A5', 10, W)
     s.add('</g>')
 
-    # right column
     s.add('<g class="up" style="animation-delay:.9s">')
-    s.t(960, 160, 'フルスタック', 'JP', 19, anchor='end')
-    s.t(960, 176, 'FULL STACK DEVELOPER', 'A8', 8.5, anchor='end', ls=1.2)
-    s.t(960, 206, 'コルカタ', 'JP', 19, anchor='end')
-    s.t(960, 222, 'KOLKATA, INDIA', 'A8', 8.5, anchor='end', ls=1.2)
-    s.add(f'<rect x="916" y="234" width="44" height="1.5" fill="{K}"/>')
-    s.t(960, 340, '”', 'A9', 40, anchor='end')
-    # right-aligned to the 960 margin like the rest of the column; the opening mark sits at the widest line
-    quote = ['BUILD. SHIP.', 'LEARN. REPEAT —', 'SCALABLE,', 'PERFORMANT', 'AND IMPACTFUL.']
-    qx = 960 - max(tw(ln, 'A9', 12.5) for ln in quote)
-    s.t(qx - 4, 312, '“', 'A9', 40)
-    for i, ln in enumerate(quote):
-        s.t(960, 340 + i * 17, ln, 'A9', 12.5, anchor='end')
-    s.mono_lines(960, 640, ['EST. KOLKATA', 'REACT · NEXT · NODE', 'DJANGO · AI / ML'], 9, '#55534d', 14, anchor='end')
+    s.add(icon('in', L, 392, 36, W, 'hud'))
+    s.t(L + 52, 408, '開発神', 'JP', 14, W)
+    s.add(f'<rect x="{L + 52}" y="414" width="180" height="1.5" fill="{W}"/>')
+    s.t(L + 52, 436, 'AK-2026-0042', 'ANTON', 17, W, ls=2)
+    s.add(icon('target', L + 2, 452, 32, W, 'hud'))
+    stats = [('MAX', '100'), ('LVL', '07'), ('TLS', '27')]
+    for i, (a, v) in enumerate(stats):
+        y = 520 + i * 34
+        s.add(f'<rect x="{L}" y="{y}" width="64" height="25" fill="{W}"/><rect x="{L + 64}" y="{y}" width="50" height="25" fill="none" stroke="{W}" stroke-width="2"/>')
+        s.t(L + 8, y + 18, a, 'ANTON', 16, K, ls=1)
+        s.t(L + 89, y + 18, v, 'ANTON', 16, W, anchor='middle', ls=1, cls='pulse', extra=f' style="animation-delay:{i * .5}s"')
     s.add('</g>')
 
-    # footer
-    fy = name_bottom + 46
-    s.add(f'<g class="up" style="animation-delay:1.2s">')
-    s.add(f'<rect class="cue" x="40" y="{fy - 22}" width="1.5" height="28" fill="{K}"/>')
-    s.t(52, fy, 'SCROLL TO OPEN THE ISSUE', 'MONO', 10)
-    s.t(500, fy - 12, 'SCALABLE. PERFORMANT. IMPACTFUL.', 'A5', 10.5, anchor='middle', ls=3.4)
-    s.t(500, fy + 8, 'REACT · NEXT.JS · NODE.JS · DJANGO · AI', 'A5', 10.5, anchor='middle', ls=3.4)
-    s.add(barcode(812, fy - 40, 148, 34))
-    s.t(960, fy + 8, '2026 / AK QUARTERLY — MADE IN KOLKATA', 'MONO', 8.5, anchor='end')
+    # ---- right HUD column
+    RX = 916
+    s.add('<g class="up" style="animation-delay:1s">')
+    for y0, h, tx in [(160, 74, 'KOL.IN'), (248, 38, '×'), (300, 50, '07'), (364, 78, '26:12')]:
+        s.add(f'<rect x="{RX}" y="{y0}" width="38" height="{h}" rx="12" fill="none" stroke="{W}" stroke-width="2.2"/>')
+        s.add(f'<text x="{RX + 19}" y="{y0 + h / 2}" font-family="MONOB" font-size="12" fill="{W}" text-anchor="middle" dominant-baseline="central" '
+              f'transform="rotate(90 {RX + 19} {y0 + h / 2})">{esc(tx)}</text>')
+        s.used['MONOB'].update(tx)
+    s.add(f'<g class="ptr"><path d="M{RX + 4} 470v36l9-8 7 15 7-3-7-15h12z" fill="{K}" stroke="{W}" stroke-width="2" stroke-linejoin="round"/></g>')
+    s.vt(868, 150, 'コードで、未来を形にする。', 'JP', 20, W, ls=3)
+    s.vt(842, 150, '— SHAPING THE FUTURE WITH CODE', 'A5', 9, '#c9c7bf', ls=2.4)
     s.add('</g>')
-    s.h = int(fy + 30)
-    s.add(f'<rect width="{W_}" height="{s.h}" fill="none" stroke="{K}" stroke-width="2"/>')
+
+    # ---- wordmark block
+    BY = 744
+    s.t(58, BY - 12, '開発者', 'JP', 15, W)
+    s.t(120, BY - 12, 'FULL STACK DEVELOPER', 'A9', 10.5, W, ls=3)
+    s.add(f'<text x="840" y="{BY - 12}" font-family="MONOB" font-size="10" fill="{Y}" class="blink">REC ●</text>'); s.used['MONOB'].update('REC ●')
+    HH = 94
+    m1, w1 = word_svg('AKSHAY', 58, BY, HH, P, stagger=.7)
+    m2, w2 = word_svg('KISKU', 58, BY + HH + 18, HH, P, stagger=1.1)
+    s.add(m1 + m2)
+    g1, _ = word_svg('AKSHAY', 58, BY, HH, Y); g2, _ = word_svg('KISKU', 58, BY + HH + 18, HH, Y)
+    s.add(f'<g class="gl" style="mix-blend-mode:screen">{g1}{g2}</g>')
+    # hatch, dots, triangle mark to the right of KISKU
+    hx, hy = 58 + w2 + 24, BY + HH + 18
+    s.defs.append(f'<clipPath id="hc"><rect x="{hx}" y="{hy + 6}" width="96" height="14"/></clipPath>')
+    s.add(f'<g clip-path="url(#hc)"><g class="mq">' + ''.join(f'<path d="M{hx - 10 + i * 12} {hy + 20}l8-14h6l-8 14z" fill="{P}"/>' for i in range(11)) + '</g></g>')
+    for r in range(3):
+        for c in range(6):
+            s.add(f'<circle cx="{hx + 112 + c * 9}" cy="{hy + 8 + r * 9}" r="1.6" fill="{P}" opacity="{.35 + .65 * ((c + r) % 3 == 0)}"/>')
+    tx0 = 884
+    s.add(f'<g fill="none" stroke="{P}" stroke-width="2.4" stroke-linejoin="round"><path d="M{tx0} {hy + 2}l14 24 14-24z"/><path d="M{tx0 + 14} {hy + 2}l14 24 14-24" class="hud"/><path d="M{tx0 + 28} {hy + 2}l14 24 14-24" class="hud" style="animation-delay:.6s"/></g>')
+    s.add(f'<rect x="236" y="{BY + 2 * HH + 50}" width="250" height="5" fill="{P}" opacity=".25"/><rect class="bar" x="236" y="{BY + 2 * HH + 50}" width="250" height="5" fill="{Y}"/>')
+
+    # ---- lower HUD strip
+    ly = 984
+    s.add('<g class="up" style="animation-delay:1.3s">')
+    for i, filled in enumerate([0, 1, 0]):
+        s.add(f'<circle cx="{L + 5}" cy="{ly + i * 22}" r="6" fill="{W if filled else "none"}" stroke="{W}" stroke-width="2" class="{"pulse" if filled else ""}"/>')
+    s.add(icon('target', 118, ly - 12, 64, '#5fb7ff', 'hud'))
+    s.t(150, ly + 72, 'FS-HD', 'ANTON', 17, '#5fb7ff', anchor='middle', ls=1)
+    code = ["<code name 'frontend' content - react / next.js>", "<code name 'backend' content - node.js / django>",
+            "<code name 'ai_ml' content - python / models>", "<code name 'kolkata' content - made in india 2026>"]
+    for i, ln in enumerate(code):
+        s.t(L, ly + 90 + i * 12, ln, 'MONO', 7.6, W)
+    # thumbnails
+    for i, (tx, nm) in enumerate([(630, 'star'), (770, None)]):
+        s.add(f'<rect x="{tx}" y="{ly - 6}" width="124" height="110" rx="8" fill="#161616" stroke="{W}" stroke-width="2.2"/>')
+        if nm:
+            s.add(icon(nm, tx + 32, ly + 14, 60, W, 'spin'))
+        else:
+            s.add(f'<g clip-path="url(#th)"><use href="#ph" transform="translate({tx - 54} {ly - 34}) scale(.371)" opacity=".9"/></g>')
+    s.defs.append(f'<clipPath id="th"><rect x="772" y="{ly - 4}" width="120" height="106" rx="6"/></clipPath>')
+    s.add('</g>')
+
+    # ---- footer on the bone frame
+    s.add(f'<g class="up" style="animation-delay:1.5s">')
+    fy = PY + PH + 22
+    s.add(barcode(44, fy + 8, 150, 50))
+    s.t(44, fy + 74, 'FULL STACK QUARTERLY / ISSUE 01', 'MONO', 6.6, K, ls=.8)
+    for i in range(3):
+        s.add(f'<circle cx="{66 + i * 44}" cy="{fy + 92}" r="12" fill="none" stroke="{K}" stroke-width="3" class="pulse" style="animation-delay:{i * .4}s"/>')
+    s.t(232, fy + 12, 'COMPACT', 'ANTON', 17, K, ls=3)
+    s.t(232, fy + 84, 'FULL', 'ANTON', 74, 'none', extra=f' stroke="{K}" stroke-width="2"')
+    s.t(376, fy + 84, 'stack', 'ANTON', 74, K)
+    para = wrap('Full stack developers work across several layers, but the front end is where it all becomes real. It is taught that clean code is the spirit of the craft, and sometimes it is shown that a developer is very dependent on coffee while shipping.', 'A8', 11, 270)
+    for i, ln in enumerate(para):
+        s.t(600, fy + 22 + i * 14.5, ln, 'A8', 11, K)
+    # yin-yang (front end / back end)
+    yx, yy = 920, fy + 56
+    s.add(f'<g transform="translate({yx} {yy})"><g class="spin"><circle r="32" fill="{K}"/><path d="M0-32a32 32 0 0 1 0 64a16 16 0 0 1 0-32a16 16 0 0 0 0-32z" fill="{P}"/>'
+          f'<circle cy="-16" r="5" fill="{K}"/><circle cy="16" r="5" fill="{P}"/><circle r="32" fill="none" stroke="{K}" stroke-width="3"/></g></g>')
+    s.add('</g>')
+    s.add(f'<rect x="1" y="1" width="{W_ - 2}" height="{H_ - 2}" fill="none" stroke="{K}" stroke-width="2"/>')
     s.save('tw-cover.svg')
 
 
