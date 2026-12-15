@@ -8,7 +8,7 @@ Usage: FONTDIR=<folder of unpacked @fontsource packages> python3 tools/build_tec
 """
 import base64, io, os, re, sys, html, math, random
 import numpy as np
-from PIL import Image, ImageEnhance, ImageDraw
+from PIL import Image, ImageEnhance, ImageDraw, ImageOps
 from fontTools.ttLib import TTFont
 from fontTools import subset
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -233,7 +233,7 @@ def glyph_row(word_, f, size, baseline, width):
 # ================================================================ 1. COVER (hero)
 def cover():
     """Cyber-poster cover: dark HUD panel in a bone frame, grayscale portrait, techno wordmark, barcode footer."""
-    W_, H_ = 1000, 1260
+    W_, H_ = 1000, 1180
     s = Svg(W_, H_, 'AKSHAY KISKU - Full Stack Developer, Issue 01',
             'Dark cyber-poster cover in a bone-white frame. A grayscale portrait of Akshay Kisku stands in front of a halftone '
             'disc; the name AKSHAY KISKU is set in a big techno wordmark. Around it: a DEVELOPER ADVISORY / EXPLICIT CODE label, '
@@ -247,13 +247,13 @@ def cover():
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.pulse{animation:pulse 2s ease-in-out infinite}
 @keyframes hud{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}.hud{animation:hud 3s ease-in-out infinite}
 """)
-    PX, PY, PW, PH = 24, 24, 952, 1096          # dark panel
+    PX, PY, PW, PH = 24, 24, 952, 1016          # dark panel
     PHX, PHY, PHW, PHH = 190, 132, 620, 827      # portrait box
     s.add(f'<rect width="{W_}" height="{H_}" fill="{P}"/>')
     s.defs.append(f'<clipPath id="pn"><rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="38"/></clipPath>')
     s.add(f'<rect x="{PX}" y="{PY}" width="{PW}" height="{PH}" rx="38" fill="{K}"/>')
 
-    # ---- portrait: halftone disc + grayscale cutout, composited on the panel colour so it is one JPEG
+    # ---- portrait: halftone disc + grayscale cutout (akshay.webp), composited on the panel colour so it is one JPEG
     sc2 = 1.4
     bw, bh = int(PHW * sc2), int(PHH * sc2)
     bg = Image.new('L', (bw, bh), 0x0b)
@@ -262,16 +262,15 @@ def cover():
     step = 13
     for gy in range(0, bh, step):
         for gx in range(0, bw, step):
-            dd = math.hypot(gx + (gy // step % 2) * step / 2 - cx, gy - cy)
+            x0 = gx + (gy // step % 2) * step / 2
+            dd = math.hypot(x0 - cx, gy - cy)
             if dd < R:
                 r = 1.2 + 4.6 * (1 - dd / R) ** .8
-                x0 = gx + (gy // step % 2) * step / 2
                 dr.ellipse((x0 - r, gy - r, x0 + r, gy + r), fill=0x3a)
     dr.ellipse((cx - R - 16, cy - R - 16, cx + R + 16, cy + R + 16), outline=0x4a, width=2)
     ph = Image.open(PHOTO).convert('RGBA').resize((int(bw * .98), int(bw * .98 * 1280 / 960)), Image.LANCZOS)
     g = ImageEnhance.Contrast(ImageEnhance.Brightness(ph.convert('L')).enhance(1.35)).enhance(1.25)
-    gx0, gy0 = int(bw * .01), int(bh * .02)
-    bg.paste(g, (gx0, gy0), ph.getchannel('A'))
+    bg.paste(g, (int(bw * .01), int(bh * .02)), ph.getchannel('A'))
     # fade to the panel colour at the bottom and the sides, add grain
     yy = np.arange(bh)[:, None] / bh
     fade = np.clip(1 - (yy - .62) / .34, 0, 1)
@@ -292,7 +291,7 @@ def cover():
         s.add(icon(nm, 442 + i * 58 - 18, 38, 34, K, 'spin'))
     # side notches
     for sx in (PX, PX + PW):
-        s.add(f'<rect x="{sx - 8}" y="1000" width="16" height="70" rx="8" fill="{P}"/>')
+        s.add(f'<rect x="{sx - 8}" y="900" width="16" height="70" rx="8" fill="{P}"/>')
     s.add(f'<rect x="150" y="{PY - 8}" width="150" height="14" rx="7" fill="{P}"/><rect x="700" y="{PY - 8}" width="150" height="14" rx="7" fill="{P}"/>')
 
     # ---- left HUD column
@@ -315,13 +314,6 @@ def cover():
     s.t(L + 52, 408, '開発神', 'JP', 14, W)
     s.add(f'<rect x="{L + 52}" y="414" width="180" height="1.5" fill="{W}"/>')
     s.t(L + 52, 436, 'AK-2026-0042', 'ANTON', 17, W, ls=2)
-    s.add(icon('target', L + 2, 452, 32, W, 'hud'))
-    stats = [('MAX', '100'), ('LVL', '07'), ('TLS', '27')]
-    for i, (a, v) in enumerate(stats):
-        y = 520 + i * 34
-        s.add(f'<rect x="{L}" y="{y}" width="64" height="25" fill="{W}"/><rect x="{L + 64}" y="{y}" width="50" height="25" fill="none" stroke="{W}" stroke-width="2"/>')
-        s.t(L + 8, y + 18, a, 'ANTON', 16, K, ls=1)
-        s.t(L + 89, y + 18, v, 'ANTON', 16, W, anchor='middle', ls=1, cls='pulse', extra=f' style="animation-delay:{i * .5}s"')
     s.add('</g>')
 
     # ---- right HUD column
@@ -337,47 +329,34 @@ def cover():
     s.vt(842, 150, '— SHAPING THE FUTURE WITH CODE', 'A5', 9, '#c9c7bf', ls=2.4)
     s.add('</g>')
 
-    # ---- wordmark block
-    BY = 744
-    s.t(58, BY - 12, '開発者', 'JP', 15, W)
-    s.t(120, BY - 12, 'FULL STACK DEVELOPER', 'A9', 10.5, W, ls=3)
-    s.add(f'<text x="840" y="{BY - 12}" font-family="MONOB" font-size="10" fill="{Y}" class="blink">REC ●</text>'); s.used['MONOB'].update('REC ●')
-    HH = 94
+    # ---- wordmark block: big name over the jacket, yellow offset shadow
+    BY, HH = 640, 94
+    s.t(58, BY - 14, '開発者', 'JP', 15, W)
+    s.t(120, BY - 14, 'FULL STACK DEVELOPER', 'A9', 10.5, W, ls=3)
+    s.add(f'<text x="942" y="{BY - 14}" font-family="MONOB" font-size="10" fill="{Y}" text-anchor="end" class="blink">REC ●</text>'); s.used['MONOB'].update('REC ●')
+    y2 = BY + HH + 18
     m1, w1 = word_svg('AKSHAY', 58, BY, HH, P, stagger=.7)
-    m2, w2 = word_svg('KISKU', 58, BY + HH + 18, HH, P, stagger=1.1)
+    m2, w2 = word_svg('KISKU', 58, y2, HH, P, stagger=1.1)
     s.add(m1 + m2)
-    g1, _ = word_svg('AKSHAY', 58, BY, HH, Y); g2, _ = word_svg('KISKU', 58, BY + HH + 18, HH, Y)
+    g1, _ = word_svg('AKSHAY', 58, BY, HH, W); g2, _ = word_svg('KISKU', 58, y2, HH, W)
     s.add(f'<g class="gl" style="mix-blend-mode:screen">{g1}{g2}</g>')
-    # hatch, dots, triangle mark to the right of KISKU
-    hx, hy = 58 + w2 + 24, BY + HH + 18
-    s.defs.append(f'<clipPath id="hc"><rect x="{hx}" y="{hy + 6}" width="96" height="14"/></clipPath>')
-    s.add(f'<g clip-path="url(#hc)"><g class="mq">' + ''.join(f'<path d="M{hx - 10 + i * 12} {hy + 20}l8-14h6l-8 14z" fill="{P}"/>' for i in range(11)) + '</g></g>')
-    for r in range(3):
-        for c in range(6):
-            s.add(f'<circle cx="{hx + 112 + c * 9}" cy="{hy + 8 + r * 9}" r="1.6" fill="{P}" opacity="{.35 + .65 * ((c + r) % 3 == 0)}"/>')
-    tx0 = 884
-    s.add(f'<g fill="none" stroke="{P}" stroke-width="2.4" stroke-linejoin="round"><path d="M{tx0} {hy + 2}l14 24 14-24z"/><path d="M{tx0 + 14} {hy + 2}l14 24 14-24" class="hud"/><path d="M{tx0 + 28} {hy + 2}l14 24 14-24" class="hud" style="animation-delay:.6s"/></g>')
-    s.add(f'<rect x="236" y="{BY + 2 * HH + 50}" width="250" height="5" fill="{P}" opacity=".25"/><rect class="bar" x="236" y="{BY + 2 * HH + 50}" width="250" height="5" fill="{Y}"/>')
+    hx, hy = 58 + w2 + 40, y2 + 4
+    s.defs.append(f'<clipPath id="hc"><rect x="{hx}" y="{hy + 6}" width="120" height="14"/></clipPath>')
+    s.add(f'<g clip-path="url(#hc)"><g class="mq">' + ''.join(f'<path d="M{hx - 10 + i * 12} {hy + 20}l8-14h6l-8 14z" fill="{P}"/>' for i in range(13)) + '</g></g>')
 
-    # ---- lower HUD strip
-    ly = 984
+    # ---- info bar
+    iy = y2 + HH + 34
     s.add('<g class="up" style="animation-delay:1.3s">')
-    for i, filled in enumerate([0, 1, 0]):
-        s.add(f'<circle cx="{L + 5}" cy="{ly + i * 22}" r="6" fill="{W if filled else "none"}" stroke="{W}" stroke-width="2" class="{"pulse" if filled else ""}"/>')
-    s.add(icon('target', 118, ly - 12, 64, '#5fb7ff', 'hud'))
-    s.t(150, ly + 72, 'FS-HD', 'ANTON', 17, '#5fb7ff', anchor='middle', ls=1)
-    code = ["<code name 'frontend' content - react / next.js>", "<code name 'backend' content - node.js / django>",
-            "<code name 'ai_ml' content - python / models>", "<code name 'kolkata' content - made in india 2026>"]
-    for i, ln in enumerate(code):
-        s.t(L, ly + 90 + i * 12, ln, 'MONO', 7.6, W)
-    # thumbnails
-    for i, (tx, nm) in enumerate([(630, 'star'), (770, None)]):
-        s.add(f'<rect x="{tx}" y="{ly - 6}" width="124" height="110" rx="8" fill="#161616" stroke="{W}" stroke-width="2.2"/>')
-        if nm:
-            s.add(icon(nm, tx + 32, ly + 14, 60, W, 'spin'))
-        else:
-            s.add(f'<g clip-path="url(#th)"><use href="#ph" transform="translate({tx - 54} {ly - 34}) scale(.371)" opacity=".9"/></g>')
-    s.defs.append(f'<clipPath id="th"><rect x="772" y="{ly - 4}" width="120" height="106" rx="6"/></clipPath>')
+    s.add(f'<rect x="{L}" y="{iy}" width="884" height="1.5" fill="{W}" opacity=".35"/>')
+    for i, (a_, v) in enumerate([('MAX', '100'), ('LVL', '07'), ('TLS', '27')]):
+        x = L + i * 138; y = iy + 26
+        s.add(f'<rect x="{x}" y="{y}" width="64" height="25" fill="{W}"/><rect x="{x + 64}" y="{y}" width="50" height="25" fill="none" stroke="{W}" stroke-width="2"/>')
+        s.t(x + 8, y + 18, a_, 'ANTON', 16, K, ls=1)
+        s.t(x + 89, y + 18, v, 'ANTON', 16, W, anchor='middle', ls=1, cls='pulse', extra=f' style="animation-delay:{i * .5}s"')
+    s.t(942, iy + 40, 'FULL STACK DEVELOPER', 'A9', 15, W, anchor='end', ls=2)
+    s.t(942, iy + 58, 'KOLKATA, INDIA  ·  REACT · NODE · DJANGO · AI', 'MONO', 9, '#c9c7bf', anchor='end')
+    for i, ln in enumerate(["<code name 'frontend' content - react / next.js>", "<code name 'backend' content - node.js / django>"]):
+        s.t(L, iy + 86 + i * 13, ln, 'MONO', 8, '#c9c7bf')
     s.add('</g>')
 
     # ---- footer on the bone frame
@@ -827,6 +806,58 @@ def title_bar():
     s.save('tw-snake-title.svg')
 
 
+def island():
+    """Dynamic-Island style notch: idle pill -> springs open into a profile card -> compact -> idle (SMIL, 10 s loop)."""
+    s = Svg(1000, 100, 'Akshay Kisku', 'An animated notch in the style of the iPhone Dynamic Island: a small pill that expands into a card '
+            'reading Akshay Kisku, Full Stack Developer, Kolkata, with a live audio-bars indicator, then shrinks back.')
+    cut = Image.open(PHOTO).convert('RGBA').crop((200, 60, 760, 620))
+    ph = Image.new('RGB', cut.size, (0x2e, 0x2e, 0x2e)); ph.paste(cut, (0, 0), cut)
+    ph = ph.resize((120, 120), Image.LANCZOS)
+    b = io.BytesIO(); ph.save(b, 'JPEG', quality=82, optimize=True)
+    s.defs.append(f'<clipPath id="ac"><circle cx="60" cy="60" r="60"/></clipPath><g id="av"><image href="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}" width="120" height="120" clip-path="url(#ac)"/></g>')
+    D, KT = '10s', '0;.10;.18;.22;.60;.68;.88;.96;1'
+    SP = ';'.join(['.32 .72 0 1'] * 8)
+
+    def an(attr, vals):
+        return (f'<animate attributeName="{attr}" dur="{D}" begin="0s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="{KT}" keySplines="{SP}" values="{";".join(str(v) for v in vals)}"/>')
+
+    def fade(times, vals):  # opacity keyframes with their own key times
+        return (f'<animate attributeName="opacity" dur="{D}" begin="0s" repeatCount="indefinite" keyTimes="{times}" values="{vals}"/>')
+
+    wv = [120, 120, 450, 420, 420, 230, 230, 120, 120]
+    hv = [34, 34, 68, 64, 64, 44, 44, 34, 34]
+    xv = [500 - w / 2 for w in wv]
+    s.add(f'<rect x="{xv[0]:g}" y="14" width="{wv[0]}" height="{hv[0]}" rx="{hv[0] / 2:g}" fill="#000" stroke="#2a2a2a" stroke-width="1">'
+          + an('x', [f'{v:g}' for v in xv]) + an('width', wv) + an('height', hv) + an('rx', [h / 2 for h in hv]) + '</rect>')
+    # idle: camera lens
+    s.add('<g opacity="1">' + fade('0;.10;.14;.92;.96;1', '1;1;0;0;1;1') +
+          '<circle cx="538" cy="31" r="6" fill="#0c0c14" stroke="#1d1d2b" stroke-width="1.5"/><circle cx="537" cy="30" r="1.6" fill="#2b3a6b"/></g>')
+
+    def bars(x0, y0, h, g):
+        out = ''
+        for i, (d, mx) in enumerate([(.9, 1), (.7, .55), (1.1, .8), (.8, .45), (1.0, .9)]):
+            bx = x0 + i * 7
+            out += (f'<rect x="{bx}" y="{y0 - h * .2:g}" width="4" height="{h * .2:g}" rx="2" fill="#30d158">'
+                    f'<animate attributeName="height" values="{h * .2:g};{h * mx:g};{h * .25:g};{h * mx * .8:g};{h * .2:g}" dur="{d}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="y" values="{y0 - h * .2:g};{y0 - h * mx:g};{y0 - h * .25:g};{y0 - h * mx * .8:g};{y0 - h * .2:g}" dur="{d}s" repeatCount="indefinite"/></rect>')
+        return out
+
+    # expanded content
+    s.add('<g opacity="0">' + fade('0;.17;.23;.58;.62;1', '0;0;1;1;0;0'))
+    s.add('<g transform="translate(306 22) scale(.4)"><use href="#av"/></g>')
+    s.t(364, 44, 'Akshay Kisku', 'A9', 16, W)
+    s.t(364, 62, 'Full Stack Developer · Kolkata', 'A5', 11.5, '#9a9a9a')
+    s.add(bars(656, 62, 28, 0))
+    s.add('</g>')
+    # compact content
+    s.add('<g opacity="0">' + fade('0;.66;.70;.86;.90;1', '0;0;1;1;0;0'))
+    s.add('<g transform="translate(398 20) scale(.27)"><use href="#av"/></g>')
+    s.add(bars(570, 52, 20, 0))
+    s.add('</g>')
+    s.save('tw-island.svg')
+
+
 def buttons():
     for name, label, fill, fg, ic in [('tw-btn-live.svg', 'VIEW LIVE PORTFOLIO', Y, K, 'star'),
                                       ('tw-btn-github.svg', 'GITHUB @AKSHUKISKU', K, Y, 'target')]:
@@ -844,4 +875,4 @@ def buttons():
 
 
 if __name__ == '__main__':
-    cover(); release(); marquee(); capabilities(); stack(); projects(); contact(); title_bar(); buttons()
+    cover(); release(); marquee(); capabilities(); stack(); projects(); contact(); title_bar(); buttons(); island()
