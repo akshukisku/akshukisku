@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="./assets/tw-island.svg?v=2" alt="Akshay Kisku, Full Stack Developer, Kolkata" width="100%">
-
 <img src="./assets/tw-cover.svg?v=6" alt="AKSHAY KISKU, full stack developer from Kolkata, India: a dark cyber-poster cover with a grayscale portrait, a big techno wordmark, HUD details and a barcode footer. Scalable, performant, impactful." width="100%">
 
 <a href="https://kisku-portfolio.vercel.app/" target="_blank" ><img src="./assets/tw-btn-live.svg?v=1" alt="View live portfolio" height="64"></a>
